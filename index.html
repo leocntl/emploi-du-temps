@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emploi du temps Léo / Clarisse</title>
+<meta name="description" content="Programme de perte de poids en couple : emploi du temps, repas, sport et liste de courses.">
+<meta name="theme-color" content="#16323f">
+<style>
+:root{
+  --bg:#f6f4f0; --bg2:#fffdfa; --card:#ffffff; --ink:#1d2529; --ink2:#4d5b63;
+  --ink3:#7b8892; --line:#e6e1d9; --line2:#f0ece5;
+  --leo:#1f7a8c; --leo-soft:#e4f2f4; --leo-ink:#12525f;
+  --cla:#a44a7b; --cla-soft:#fbe9f2; --cla-ink:#7a2f57;
+  --duo:#7a6a3f; --duo-soft:#f5efdf;
+  --ok:#2f7d55; --ok-soft:#e6f4ec; --warn:#a8621b; --warn-soft:#fbeedd;
+  --dang:#a83232; --dang-soft:#fbe6e6;
+  --shadow:0 1px 2px rgba(20,25,30,.05),0 8px 24px -12px rgba(20,25,30,.18);
+  --r:16px; --rs:10px;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12171a; --bg2:#161c20; --card:#1b2226; --ink:#eef2f4; --ink2:#b4c0c7;
+    --ink3:#84949c; --line:#2a343a; --line2:#222b30;
+    --leo:#5cc3d6; --leo-soft:#12343c; --leo-ink:#9fdfea;
+    --cla:#e896c0; --cla-soft:#3a1f30; --cla-ink:#f4bcd8;
+    --duo:#d8c184; --duo-soft:#332c1a;
+    --ok:#6cc593; --ok-soft:#183328; --warn:#e0a465; --warn-soft:#33261a;
+    --dang:#e88a8a; --dang-soft:#331d1d;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12171a; --bg2:#161c20; --card:#1b2226; --ink:#eef2f4; --ink2:#b4c0c7;
+  --ink3:#84949c; --line:#2a343a; --line2:#222b30;
+  --leo:#5cc3d6; --leo-soft:#12343c; --leo-ink:#9fdfea;
+  --cla:#e896c0; --cla-soft:#3a1f30; --cla-ink:#f4bcd8;
+  --duo:#d8c184; --duo-soft:#332c1a;
+  --ok:#6cc593; --ok-soft:#183328; --warn:#e0a465; --warn-soft:#33261a;
+  --dang:#e88a8a; --dang-soft:#331d1d;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.top{
+  position:sticky;top:0;z-index:40;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--leo),var(--cla));flex:none}
+.brand span{font-size:15px}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--ink3);letter-spacing:.02em}
+nav.tabs{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none;padding:2px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{
+  border:1px solid transparent;background:transparent;color:var(--ink2);
+  padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+nav.tabs button:hover{background:var(--line2);color:var(--ink)}
+nav.tabs button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.iconbtn{border:1px solid var(--line);background:var(--card);width:34px;height:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center;flex:none;font-size:15px}
+.iconbtn:hover{border-color:var(--ink3)}
+
+main{padding:26px 0 90px}
+section.page{display:none}
+section.page.on{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h1{font-size:clamp(26px,4.4vw,38px);line-height:1.12;letter-spacing:-.03em;margin:0 0 8px}
+h2{font-size:clamp(19px,2.6vw,23px);letter-spacing:-.02em;margin:34px 0 12px;display:flex;align-items:center;gap:9px}
+h2 .num{font-size:12px;font-weight:700;color:var(--ink3);border:1px solid var(--line);border-radius:7px;padding:2px 7px;flex:none}
+h3{font-size:16px;margin:20px 0 8px;letter-spacing:-.01em}
+h4{font-size:14px;margin:14px 0 6px}
+p{margin:0 0 12px;color:var(--ink2)}
+.lead{font-size:17px;color:var(--ink2);max-width:64ch}
+ul,ol{margin:0 0 12px;padding-left:20px;color:var(--ink2)}
+li{margin:4px 0}
+strong{color:var(--ink);font-weight:650}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--line2);color:var(--ink2)}
+.pill.leo{background:var(--leo-soft);color:var(--leo-ink)}
+.pill.cla{background:var(--cla-soft);color:var(--cla-ink)}
+.pill.duo{background:var(--duo-soft);color:var(--duo)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.dang{background:var(--dang-soft);color:var(--dang)}
+
+.note{border-left:3px solid var(--ink3);background:var(--bg2);border-radius:0 var(--rs) var(--rs) 0;padding:12px 14px;margin:14px 0}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.dang{border-color:var(--dang);background:var(--dang-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note p:last-child{margin:0}
+.note ul{margin-bottom:0}
+.note b.t{display:block;margin-bottom:4px;color:var(--ink)}
+
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--rs);background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2)}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);background:var(--bg2);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{color:var(--ink)}
+
+.hero{padding:14px 0 8px}
+.who{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin:22px 0 8px}
+.whocard{
+  position:relative;text-align:left;border:1px solid var(--line);background:var(--card);
+  border-radius:22px;padding:22px;cursor:pointer;box-shadow:var(--shadow);
+  transition:transform .16s ease,border-color .16s ease;display:block;width:100%;
+}
+.whocard:hover{transform:translateY(-3px)}
+.whocard.leo:hover{border-color:var(--leo)}
+.whocard.cla:hover{border-color:var(--cla)}
+.whocard .av{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:25px;margin-bottom:14px}
+.whocard.leo .av{background:var(--leo-soft)}
+.whocard.cla .av{background:var(--cla-soft)}
+.whocard h3{margin:0 0 2px;font-size:22px;letter-spacing:-.02em}
+.whocard .sub{color:var(--ink3);font-size:13.5px;margin-bottom:14px}
+.whocard .go{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.whocard.leo .go{color:var(--leo)}
+.whocard.cla .go{color:var(--cla)}
+.mini{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 14px;padding-top:12px;border-top:1px solid var(--line2)}
+.mini div{font-size:12px;color:var(--ink3);line-height:1.3}
+.mini b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--rs);padding:14px}
+.stat .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);font-weight:700}
+.stat .v{font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+.stat .d{font-size:12.5px;color:var(--ink3)}
+
+.switch{display:inline-flex;background:var(--line2);border-radius:999px;padding:4px;gap:3px;margin:6px 0 18px;flex-wrap:wrap}
+.switch button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:650;cursor:pointer;color:var(--ink2)}
+.switch button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+.days{display:grid;gap:12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.day.today{border-color:var(--ink)}
+.dayhead{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;user-select:none;background:none;border:0;width:100%;text-align:left}
+.dayhead:hover{background:var(--bg2)}
+.dayname{font-weight:700;font-size:16px;letter-spacing:-.01em}
+.daytag{font-size:12.5px;color:var(--ink3)}
+.chev{margin-left:auto;color:var(--ink3);transition:transform .2s ease;flex:none;font-size:12px}
+.day.open .chev{transform:rotate(180deg)}
+.daybody{padding:2px 16px 16px;border-top:1px solid var(--line2)}
+.day:not(.open) .daybody{display:none}
+.slot{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line2)}
+.slot:last-child{border-bottom:0}
+.slot .t{font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.slot .c{min-width:0}
+.slot .c b{display:block;font-size:14.5px;margin-bottom:2px}
+.slot .c p{margin:0;font-size:14px;color:var(--ink2)}
+.slot .c .q{font-size:13px;color:var(--ink3);margin-top:3px}
+@media(max-width:560px){.slot{grid-template-columns:1fr;gap:3px}.slot .t{padding-top:0}}
+
+.chk{display:flex;align-items:flex-start;gap:10px;padding:7px 0;cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;width:19px;height:19px;border:1.8px solid var(--line);border-radius:6px;flex:none;margin:2px 0 0;cursor:pointer;position:relative;background:var(--card)}
+.chk input:checked{background:var(--ok);border-color:var(--ok)}
+.chk input:checked::after{content:"";position:absolute;left:6px;top:2px;width:4px;height:9px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(43deg)}
+.chk input:checked ~ .lb{color:var(--ink3);text-decoration:line-through}
+.chk .lb{font-size:14.5px;line-height:1.4}
+.chk .lb .qty{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.chk input:checked ~ .lb .qty{color:var(--ink3)}
+.chk .lb .hint{display:block;font-size:12.5px;color:var(--ink3);text-decoration:none}
+
+.bar{height:7px;background:var(--line2);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s ease}
+.bar.leo i{background:var(--leo)}
+.bar.cla i{background:var(--cla)}
+
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:650;cursor:pointer}
+.btn:hover{border-color:var(--ink3)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.sm{padding:5px 10px;font-size:12.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+input[type=date],input[type=number],select{
+  font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:9px;background:var(--card);color:var(--ink);max-width:100%;
+}
+label.fl{font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px}
+
+.exo{border:1px solid var(--line);border-radius:var(--rs);overflow:hidden;margin:12px 0;background:var(--card)}
+.exo .h{padding:11px 14px;background:var(--bg2);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.exo .h b{font-size:15px}
+.exo .h .meta{font-size:12.5px;color:var(--ink3);margin-left:auto}
+
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink3);margin:10px 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+.chart{width:100%;height:190px;display:block}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .lbl{fill:var(--ink3);font-size:10px;font-family:var(--sans)}
+
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink3);font-size:13px;text-align:center}
+footer p{color:var(--ink3);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topbar">
+    <button class="brand" data-go="accueil">
+      <span class="dot"></span>
+      <span>Emploi du temps<small>Léo &amp; Clarisse — objectif −10 kg</small></span>
+    </button>
+    <nav class="tabs" id="tabs"></nav>
+    <button class="iconbtn" id="theme" title="Thème clair / sombre" aria-label="Changer de thème">◐</button>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <p>Programme construit le 24 août 2026 — ajustable à tout moment.<br>
+    Ceci n'est pas un avis médical. Pour la cheville de Clarisse, l'avis du kiné et du médecin prime toujours sur cette page.</p>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   DONNÉES
+   ========================================================================== */
+
+const PROFILS = {
+  leo: {
+    nom:"Léo", emoji:"🚴", cls:"leo",
+    sub:"24 ans · 1 m 72 · bureau assis · vélo &amp; course",
+    poids:87, cible:77, taille:1.72, age:24,
+    imc:"29,4", mb:"1 830", dej:2750, obj:"2 250 – 2 350",
+    prot:"150 – 170 g", vitesse:"0,5 – 0,7 kg / semaine", duree:"environ 5 mois",
+  },
+  clarisse: {
+    nom:"Clarisse", emoji:"💪", cls:"cla",
+    sub:"25 ans · 1 m 53 · 8 h–18 h · cheville en rééducation",
+    poids:61, cible:51, taille:1.53, age:25,
+    imc:"26,1", mb:"1 280", dej:1700, obj:"1 400 – 1 500",
+    prot:"95 – 110 g", vitesse:"0,25 – 0,35 kg / semaine", duree:"7 à 9 mois",
+  }
+};
+
+const JOURS = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+
+/* --- Repas : quantités par personne ------------------------------------- */
+const REPAS = {
+  lundi:{
+    pdj:{n:"Bol skyr, granola, banane", leo:"300 g skyr 0 % + 50 g granola + 1 banane + 1 c. à c. de miel", cla:"200 g skyr 0 % + 30 g granola + 1 banane", kl:"≈ 520 kcal", kc:"≈ 355 kcal"},
+    dej:{n:"Salade de pâtes au thon", leo:"100 g de pâtes (crues) + 1 boîte de thon (140 g) + 100 g de maïs + tomates cerises + 1 c. à s. d'huile d'olive", cla:"60 g de pâtes (crues) + ½ boîte de thon + 80 g de maïs + tomates cerises + 1 c. à c. d'huile", kl:"≈ 670 kcal", kc:"≈ 400 kcal"},
+    col:{n:"Collation", leo:"1 banane + 30 g d'amandes", cla:"1 pomme + 15 g d'amandes", kl:"≈ 285 kcal", kc:"≈ 175 kcal"},
+    din:{n:"Pâtes bolognaise maison", leo:"100 g de pâtes (crues) + 150 g de bœuf haché 5 % + 150 g de pulpe de tomate + 10 g de parmesan", cla:"70 g de pâtes (crues) + 100 g de bœuf haché 5 % + 150 g de pulpe de tomate + 10 g de parmesan", kl:"≈ 670 kcal", kc:"≈ 470 kcal"}
+  },
+  mardi:{
+    pdj:{n:"Tartines et œufs", leo:"3 œufs + 80 g de pain complet + 10 g de beurre", cla:"2 œufs + 40 g de pain complet + 5 g de beurre + 1 kiwi", kl:"≈ 530 kcal", kc:"≈ 355 kcal"},
+    dej:{n:"Restes de bolognaise + salade", leo:"La part gardée de la veille + 1 grande salade verte vinaigrette légère", cla:"La part gardée de la veille + 1 grande salade verte vinaigrette légère", kl:"≈ 650 kcal", kc:"≈ 420 kcal"},
+    col:{n:"Collation", leo:"1 yaourt nature + 1 pomme", cla:"1 yaourt nature + 1 clémentine", kl:"≈ 170 kcal", kc:"≈ 120 kcal"},
+    din:{n:"Poulet rôti, riz, haricots verts", leo:"180 g de filet de poulet + 80 g de riz (cru) + 200 g de haricots verts + 1 c. à s. d'huile", cla:"130 g de filet de poulet + 50 g de riz (cru) + 200 g de haricots verts + 1 c. à c. d'huile", kl:"≈ 700 kcal", kc:"≈ 480 kcal", tip:"Cuire 250 g de poulet et 130 g de riz en plus : c'est le déjeuner de mercredi."}
+  },
+  mercredi:{
+    pdj:{n:"Porridge", leo:"80 g de flocons d'avoine + 250 ml de lait ½ écrémé + 1 banane + 15 g de beurre de cacahuète", cla:"50 g de flocons d'avoine + 200 ml de lait ½ écrémé + 100 g de fruits rouges surgelés", kl:"≈ 600 kcal", kc:"≈ 330 kcal"},
+    dej:{n:"Boîte poulet-riz de la veille", leo:"Les restes + 150 g de crudités (carotte, concombre)", cla:"Les restes + 150 g de crudités (carotte, concombre)", kl:"≈ 620 kcal", kc:"≈ 430 kcal"},
+    col:{n:"Collation", leo:"150 g de fromage blanc + 2 carrés de chocolat noir", cla:"100 g de fromage blanc + 2 carrés de chocolat noir", kl:"≈ 220 kcal", kc:"≈ 180 kcal"},
+    din:{n:"Tacos maison bœuf-cheddar", leo:"3 galettes de blé + 150 g de bœuf haché 5 % + 20 g de cheddar râpé + 1 c. à s. de crème 15 % + salade, tomate, oignon", cla:"2 galettes de blé + 100 g de bœuf haché 5 % + 15 g de cheddar râpé + 1 c. à c. de crème 15 % + salade, tomate, oignon", kl:"≈ 760 kcal", kc:"≈ 520 kcal"}
+  },
+  jeudi:{
+    pdj:{n:"Bol skyr, granola, fruit", leo:"300 g skyr 0 % + 50 g granola + 100 g de fruits rouges", cla:"200 g skyr 0 % + 30 g granola + 100 g de fruits rouges", kl:"≈ 480 kcal", kc:"≈ 320 kcal"},
+    dej:{n:"Salade lentilles, œuf, féta", leo:"1 boîte de lentilles (250 g égoutté) + 2 œufs durs + 40 g de féta + tomates + 1 c. à s. d'huile", cla:"150 g de lentilles + 2 œufs durs + 30 g de féta + tomates + 1 c. à c. d'huile", kl:"≈ 700 kcal", kc:"≈ 470 kcal"},
+    col:{n:"Collation", leo:"1 compote sans sucres ajoutés + 20 g d'amandes", cla:"1 compote sans sucres ajoutés", kl:"≈ 190 kcal", kc:"≈ 65 kcal"},
+    din:{n:"Saumon, pommes de terre au four, brocoli", leo:"1 pavé de saumon (150 g) + 300 g de pommes de terre + 200 g de brocoli + 1 c. à s. d'huile", cla:"1 pavé de saumon (130 g) + 200 g de pommes de terre + 200 g de brocoli + 1 c. à c. d'huile", kl:"≈ 720 kcal", kc:"≈ 520 kcal"}
+  },
+  vendredi:{
+    pdj:{n:"Tartines et œufs", leo:"3 œufs + 80 g de pain complet + 10 g de beurre", cla:"2 œufs + 40 g de pain complet + 1 kiwi", kl:"≈ 530 kcal", kc:"≈ 330 kcal"},
+    dej:{n:"Sandwich poulet-crudités", leo:"100 g de pain complet + 120 g de poulet + salade, tomate, moutarde + 1 yaourt", cla:"80 g de pain complet + 90 g de poulet + salade, tomate, moutarde + 1 yaourt", kl:"≈ 540 kcal", kc:"≈ 420 kcal", tip:"Journée normale avant le repas plaisir du soir : on ne saute rien, on ne « garde pas de place »."},
+    col:{n:"Collation légère", leo:"1 fruit", cla:"1 fruit", kl:"≈ 90 kcal", kc:"≈ 80 kcal"},
+    din:{n:"🍕 Soir plaisir — pizza", leo:"1 pizza moyenne (ou ¾ d'une grande) + salade verte", cla:"½ pizza moyenne + 1 grosse salade verte assaisonnée", kl:"≈ 900 kcal", kc:"≈ 600 kcal", tip:"Prévu, assumé, compté. Aucun rattrapage le lendemain."}
+  },
+  samedi:{
+    pdj:{n:"Brunch tardif", leo:"3 œufs brouillés + 80 g de pain + 1 fruit + café", cla:"2 œufs brouillés + 40 g de pain + 1 fruit + café", kl:"≈ 560 kcal", kc:"≈ 380 kcal"},
+    dej:{n:"Léger (le brunch compte)", leo:"1 bol de soupe + 1 yaourt + 1 fruit", cla:"1 bol de soupe + 1 yaourt", kl:"≈ 300 kcal", kc:"≈ 210 kcal"},
+    col:{n:"Apéro (si sortie)", leo:"2 verres maximum + une petite assiette, pas le paquet entier", cla:"1 à 2 verres + une petite assiette", kl:"≈ 350 kcal", kc:"≈ 250 kcal"},
+    din:{n:"Steak et frites maison au four", leo:"1 steak (180 g) + 300 g de pommes de terre en frites + 1 c. à s. d'huile + salade", cla:"1 steak (130 g) + 200 g de pommes de terre en frites + 1 c. à c. d'huile + salade", kl:"≈ 780 kcal", kc:"≈ 560 kcal"}
+  },
+  dimanche:{
+    pdj:{n:"Porridge ou pancakes", leo:"80 g de flocons d'avoine + 250 ml de lait + 1 banane", cla:"50 g de flocons d'avoine + 200 ml de lait + 1 banane", kl:"≈ 500 kcal", kc:"≈ 340 kcal"},
+    dej:{n:"Repas famille / rôti-légumes", leo:"Portion normale, on se sert une fois, on prend le temps", cla:"Portion normale, on se sert une fois, on prend le temps", kl:"≈ 750 kcal", kc:"≈ 550 kcal"},
+    col:{n:"Collation", leo:"150 g de fromage blanc + 1 fruit", cla:"100 g de fromage blanc + 1 fruit", kl:"≈ 200 kcal", kc:"≈ 150 kcal"},
+    din:{n:"Dahl de lentilles corail + riz", leo:"110 g de lentilles corail (crues) + 80 g de riz (cru) + 100 ml de lait de coco pour deux + épices", cla:"90 g de lentilles corail (crues) + 50 g de riz (cru) + 100 ml de lait de coco pour deux + épices", kl:"≈ 640 kcal", kc:"≈ 500 kcal", tip:"Dimanche = préparation : cuire le riz, laver les légumes, sortir les boîtes de la semaine."}
+  }
+};
+
+/* --- Séances de Léo ------------------------------------------------------ */
+const SEANCES_LEO = {
+  fullA:{
+    titre:"Renforcement A — pousser / tirer", duree:"45–50 min", intensite:"RPE 7–8",
+    echauf:"5–8 min de vélo ou rameur très doux + rotations d'épaules et de hanches.",
+    exos:[
+      ["Développé couché haltères (ou pompes lestées)","4 × 8–10","90 s","Descente contrôlée 2 s, pas de rebond sur la poitrine."],
+      ["Rowing haltère 1 bras","4 × 10 par bras","90 s","Dos plat, on tire vers la hanche, pas vers l'épaule."],
+      ["Développé militaire haltères assis","3 × 10–12","75 s","Abdos serrés, on ne cambre pas le bas du dos."],
+      ["Tirage vertical ou tractions assistées","3 × 8–10","90 s","Épaules basses avant de tirer."],
+      ["Curl biceps + extension triceps (superset)","3 × 12 chaque","60 s","Fin de séance, sans forcer."],
+      ["Gainage planche","3 × 40 s","45 s","Fessiers serrés, bassin en rétroversion."]
+    ],
+    prog:"Semaine 1 → 3 : on monte en répétitions jusqu'au haut de la fourchette. Semaine 4 : +2,5 kg et on redescend en bas de la fourchette."
+  },
+  fullB:{
+    titre:"Renforcement B — jambes / tronc", duree:"45–50 min", intensite:"RPE 7–8",
+    echauf:"5 min de vélo + 10 squats à vide + 10 fentes lentes.",
+    exos:[
+      ["Squat (barre ou goblet haltère)","4 × 8–10","2 min","Genoux dans l'axe des pieds, on descend jusqu'à la cuisse parallèle si la mobilité le permet."],
+      ["Soulevé de terre roumain","3 × 10","90 s","Dos gainé, barre proche des jambes, on sent l'arrière de la cuisse."],
+      ["Fentes marchées","3 × 10 par jambe","90 s","Buste droit, pas de charge si l'équilibre est précaire."],
+      ["Hip thrust ou pont fessier lesté","3 × 12","90 s","Une pause d'une seconde en haut."],
+      ["Mollets debout","3 × 15","60 s","Amplitude complète, descente lente."],
+      ["Gainage latéral","3 × 30 s par côté","45 s",""],
+      ["Relevés de jambes suspendu ou au sol","3 × 12","60 s",""]
+    ],
+    prog:"Même logique : répétitions d'abord, charge ensuite. Une semaine plus légère (−30 % de volume) toutes les 6 semaines."
+  },
+  course:{
+    titre:"Course — fractionné doux", duree:"35–40 min", intensite:"RPE 6–8 sur les fractions",
+    echauf:"10 min de footing très lent (on doit pouvoir parler en phrases entières).",
+    exos:[
+      ["Footing d'échauffement","10 min","—","Allure conversationnelle."],
+      ["Fractions","6 × 1 min soutenu","1 min de marche ou trot","Soutenu = on peut dire 3–4 mots, pas une phrase."],
+      ["Retour au calme","8–10 min","—","Footing lent puis marche."]
+    ],
+    prog:"Semaine 1–2 : 6 fractions. Semaine 3–4 : 8 fractions. Ensuite 8 × 1 min 15. Une seule séance intense de course par semaine."
+  },
+  velo:{
+    titre:"Vélo — endurance", duree:"45–60 min", intensite:"RPE 5–6",
+    echauf:"10 min en montant progressivement la cadence.",
+    exos:[
+      ["Sortie régulière","45–60 min","—","Cadence 80–90 tours/min, on respire par le nez la plupart du temps."],
+      ["Option relance","4 × 3 min un peu plus dur","3 min faciles","Une semaine sur deux seulement."]
+    ],
+    prog:"+5 min par semaine jusqu'à 1 h, puis on joue sur le terrain (côtes) plutôt que sur la durée."
+  },
+  veloLong:{
+    titre:"Sortie vélo longue", duree:"1 h – 1 h 30", intensite:"RPE 4–6",
+    echauf:"Les 15 premières minutes servent d'échauffement.",
+    exos:[
+      ["Sortie plaisir","60–90 min","—","Allure basse, c'est la sortie qui brûle le plus sans fatiguer."],
+      ["Côtes (1 fois sur 2 semaines)","5 × 2 min en montée","descente = récup","Assis, en force, sans monter dans le rouge."]
+    ],
+    prog:"Cette séance peut se faire avec Clarisse en vélo doux si son kiné valide."
+  },
+  express:{
+    titre:"Full body express (semaine chargée)", duree:"25 min", intensite:"RPE 7",
+    echauf:"3 min : 20 jumping jacks, 10 squats à vide, rotations d'épaules.",
+    exos:[
+      ["Goblet squat","3 × 12","60 s",""],
+      ["Pompes","3 × maximum − 2 répétitions","60 s","On garde toujours 2 répétitions en réserve."],
+      ["Rowing haltères","3 × 12","60 s",""],
+      ["Développé épaules","3 × 12","60 s",""],
+      ["Gainage","3 × 30 s","30 s",""]
+    ],
+    prog:"C'est le plancher minimum. Deux de ces séances dans une semaine = semaine réussie."
+  }
+};
+
+/* --- Séances de Clarisse (Phase 2 : appui complet, kiné en cours) --------- */
+const SEANCES_CLA = {
+  haut:{
+    titre:"Haut du corps assis", duree:"25 min", intensite:"RPE 6–7", phase:"Phase 2",
+    echauf:"2 min de rotations d'épaules et de nuque, assise.",
+    exos:[
+      ["Développé haltères assise","3 × 12","60 s","Dos calé contre le dossier."],
+      ["Rowing élastique assise","3 × 15","60 s","On serre les omoplates 1 s."],
+      ["Élévations latérales","3 × 15","45 s","Charge légère, coudes un peu fléchis."],
+      ["Curl biceps","3 × 12","45 s",""],
+      ["Extension triceps au-dessus de la tête","3 × 12","45 s",""],
+      ["Écartés inversés (oiseau) assise","3 × 15","45 s","Excellent contre les épaules de bureau."]
+    ],
+    prog:"Quand 3 × 15 passent facilement, on monte d'un cran de charge (+1 à 2 kg)."
+  },
+  tronc:{
+    titre:"Tronc et bas du corps sans impact", duree:"25 min", intensite:"RPE 6", phase:"Phase 2",
+    echauf:"Respiration abdominale 1 min, bascules de bassin 10 fois.",
+    exos:[
+      ["Pont fessier au sol","3 × 15","45 s","Pieds à plat, on pousse dans les talons. Stop si ça tire dans la cheville."],
+      ["Abduction de hanche allongée sur le côté","3 × 15 par côté","45 s","Aucune charge sur le pied."],
+      ["Dead bug","3 × 10 par côté","45 s","Bas du dos plaqué au sol."],
+      ["Planche (genoux ou pieds selon confort)","3 × 30 s","45 s","Si l'appui sur les orteils gêne la cheville : version sur les genoux."],
+      ["Mobilité de cheville — alphabet + flexion/extension","2 × 10","—","⚠️ Uniquement les mouvements que le kiné a montrés, dans l'amplitude qu'il autorise."]
+    ],
+    prog:"La mobilité de cheville suit le rythme du kiné, jamais celui de cette page."
+  },
+  velo:{
+    titre:"Vélo d'appartement doux", duree:"15–20 min", intensite:"RPE 4–5", phase:"Phase 2 — à valider",
+    echauf:"5 min sans résistance.",
+    exos:[
+      ["Pédalage régulier","15–20 min","—","Résistance faible, amplitude de cheville confortable. Zéro douleur pendant et le lendemain."],
+      ["Étirements doux mollet et fascia plantaire","2 × 30 s","—","Seulement si le kiné les a prescrits."]
+    ],
+    prog:"+3 min par semaine tant qu'il n'y a ni douleur ni gonflement le lendemain.",
+    warn:"Ne commence cette séance qu'après un feu vert explicite du kiné sur le vélo, la résistance et la durée."
+  },
+  duo:{
+    titre:"Séance mixte avec Léo", duree:"30 min", intensite:"RPE 5–6", phase:"Phase 2",
+    echauf:"Mobilité générale 5 min à deux.",
+    exos:[
+      ["Circuit haut du corps à deux","3 tours : 12 développés, 12 rowings, 30 s de gainage","60 s entre les tours","Léo prend plus lourd, même chrono."],
+      ["Marche encadrée","Durée fixée par le kiné (souvent 15–20 min à ce stade)","—","Terrain plat et régulier, chaussures fermées, on s'arrête avant la boiterie."],
+      ["Étirements et respiration","5 min","—","Le moment le plus utile de la semaine à deux."]
+    ],
+    prog:"La durée de marche est la seule variable qui monte, et seulement selon la consigne du kiné."
+  }
+};
+
+/* --- Semaines ------------------------------------------------------------ */
+const SEM_LEO_A = {
+  Lundi:{sport:"fullA", tag:"Renforcement A", h:"7 h 00"},
+  Mardi:{sport:"course", tag:"Course fractionnée", h:"7 h 00"},
+  Mercredi:{sport:null, tag:"Repos complet", h:"—"},
+  Jeudi:{sport:"fullB", tag:"Renforcement B", h:"7 h 00"},
+  Vendredi:{sport:"velo", tag:"Vélo endurance", h:"7 h 00"},
+  Samedi:{sport:"veloLong", tag:"Sortie vélo longue", h:"10 h 00"},
+  Dimanche:{sport:null, tag:"Repos actif — marche à deux", h:"après-midi"}
+};
+const SEM_LEO_B = {
+  Lundi:{sport:"express", tag:"Full body express", h:"7 h 15"},
+  Mardi:{sport:null, tag:"Repos", h:"—"},
+  Mercredi:{sport:null, tag:"Repos", h:"—"},
+  Jeudi:{sport:"velo", tag:"Vélo 30 min (raccourci)", h:"7 h 15"},
+  Vendredi:{sport:null, tag:"Repos", h:"—"},
+  Samedi:{sport:"express", tag:"Full body express (optionnel)", h:"libre"},
+  Dimanche:{sport:null, tag:"Marche 30 min", h:"libre"}
+};
+const SEM_CLA_A = {
+  Lundi:{sport:"haut", tag:"Haut du corps assis", h:"18 h 45"},
+  Mardi:{sport:null, tag:"Repos — soirée stream", h:"—"},
+  Mercredi:{sport:"tronc", tag:"Tronc et bas du corps", h:"18 h 45"},
+  Jeudi:{sport:null, tag:"Repos — soirée stream", h:"—"},
+  Vendredi:{sport:"velo", tag:"Vélo doux (si validé kiné)", h:"18 h 30"},
+  Samedi:{sport:"duo", tag:"Séance mixte avec Léo", h:"11 h 00"},
+  Dimanche:{sport:null, tag:"Repos — marche courte", h:"après-midi"}
+};
+const SEM_CLA_B = {
+  Lundi:{sport:"haut", tag:"Haut du corps assis (20 min)", h:"18 h 45"},
+  Mardi:{sport:null, tag:"Repos", h:"—"},
+  Mercredi:{sport:null, tag:"Repos", h:"—"},
+  Jeudi:{sport:null, tag:"Repos — stream", h:"—"},
+  Vendredi:{sport:null, tag:"Repos", h:"—"},
+  Samedi:{sport:"tronc", tag:"Tronc, version courte", h:"libre"},
+  Dimanche:{sport:null, tag:"Mobilité cheville seulement", h:"libre"}
+};
+const SOIREES = {
+  Lundi:{leo:"Soirée libre à deux", cla:"Séance 25 min puis soirée libre"},
+  Mardi:{leo:"Soirée libre", cla:"🎥 Stream possible"},
+  Mercredi:{leo:"Soirée libre — repos total", cla:"Séance 25 min puis soirée calme"},
+  Jeudi:{leo:"Soirée libre", cla:"🎥 Stream possible"},
+  Vendredi:{leo:"🍕 Soir plaisir à deux", cla:"🍕 Soir plaisir à deux"},
+  Samedi:{leo:"Sortie, apéro ou jeu", cla:"Sortie, apéro ou 🎥 stream"},
+  Dimanche:{leo:"Préparation de la semaine + pesée du lendemain", cla:"Préparation de la semaine, soirée calme"}
+};
+const ENSEMBLE_SEM = {
+  Lundi:"—",
+  Mardi:"—",
+  Mercredi:"Cuisine à deux : on prépare les boîtes de jeudi",
+  Jeudi:"—",
+  Vendredi:"Soir plaisir : pizza + film",
+  Samedi:"Séance mixte le matin, puis sortie ou apéro le soir",
+  Dimanche:"Marche à deux (durée fixée par le kiné) + batch cooking"
+};
+
+/* --- Liste de courses : 7 jours, 2 personnes ----------------------------- */
+const COURSES = [
+  {cat:"Protéines", icon:"🥩", items:[
+    {q:"1 kg", n:"Filets de poulet", h:"2 barquettes de 500 g — mardi soir (310 g), mercredi midi (250 g), vendredi midi (210 g), marge"},
+    {q:"500 g", n:"Bœuf haché 5 % MG", h:"250 g bolognaise du lundi + 250 g tacos du mercredi"},
+    {q:"2 pavés", n:"Saumon frais ou surgelé", h:"1 × 150 g pour Léo, 1 × 130 g pour Clarisse — jeudi soir"},
+    {q:"2 pièces", n:"Steaks hachés 5 % ou bavette", h:"1 × 180 g et 1 × 130 g — samedi soir"},
+    {q:"3 boîtes", n:"Thon au naturel 140 g", h:"Lundi midi + dépannage"},
+    {q:"24", n:"Œufs (2 boîtes de 12)", h:"Environ 21 utilisés sur la semaine, le reste en dépannage"},
+    {q:"1 boîte", n:"Lentilles vertes cuites 400 g", h:"Salade du jeudi midi"},
+    {q:"250 g", n:"Lentilles corail sèches", h:"Dahl du dimanche soir (200 g)"},
+    {q:"1 paquet", n:"Jambon blanc (4 tranches)", h:"Dépannage midi ou collation protéinée"}
+  ]},
+  {cat:"Féculents et pains", icon:"🍚", items:[
+    {q:"500 g", n:"Pâtes (complètes de préférence)", h:"330 g utilisés : lundi midi et lundi soir"},
+    {q:"500 g", n:"Riz basmati ou long grain", h:"390 g utilisés : mardi, mercredi, dimanche"},
+    {q:"1,5 kg", n:"Pommes de terre", h:"1 kg utilisé : jeudi soir (500 g) et samedi soir en frites (500 g)"},
+    {q:"1 pain", n:"Pain complet 500 g (ou pain de mie complet)", h:"Environ 440 g : petits-déjeuners et sandwich du vendredi"},
+    {q:"1 paquet", n:"Galettes de blé souples (8 pièces)", h:"Tacos du mercredi soir (5) + wraps de dépannage"},
+    {q:"500 g", n:"Flocons d'avoine", h:"260 g : porridges du mercredi et du dimanche. Tient 2 semaines"},
+    {q:"500 g", n:"Granola peu sucré", h:"160 g cette semaine. Tient environ 3 semaines"}
+  ]},
+  {cat:"Légumes", icon:"🥦", items:[
+    {q:"1 kg", n:"Haricots verts surgelés", h:"400 g mardi soir, le reste pour la semaine suivante"},
+    {q:"1 pièce", n:"Brocoli frais (≈ 500 g) ou 600 g surgelé", h:"400 g jeudi soir"},
+    {q:"2 briques", n:"Pulpe ou coulis de tomate 400 g", h:"Bolognaise (300 g) + dahl (200 g)"},
+    {q:"1 kg", n:"Oignons", h:"3 utilisés : bolognaise, tacos, dahl"},
+    {q:"1 tête", n:"Ail", h:""},
+    {q:"500 g", n:"Carottes", h:"Bolognaise + crudités du mercredi midi"},
+    {q:"4 pièces", n:"Tomates", h:"Tacos, salades"},
+    {q:"250 g", n:"Tomates cerises", h:"Salade de pâtes du lundi"},
+    {q:"2 sachets", n:"Salade verte prête à l'emploi", h:"Mardi, vendredi, samedi"},
+    {q:"1 pièce", n:"Concombre", h:"Crudités"},
+    {q:"1 pièce", n:"Poivron", h:"Tacos"},
+    {q:"250 g", n:"Champignons de Paris", h:"Facultatif — pour étoffer la bolognaise sans calories"},
+    {q:"1 boîte", n:"Maïs doux 140 g", h:"Salade de pâtes du lundi"},
+    {q:"1 L", n:"Soupe de légumes en brique", h:"Samedi midi + dépannage du soir"}
+  ]},
+  {cat:"Fruits", icon:"🍎", items:[
+    {q:"7 pièces", n:"Bananes (≈ 1,2 kg)", h:"Petits-déjeuners et collations"},
+    {q:"1 kg", n:"Pommes (≈ 6)", h:"Collations de Clarisse principalement"},
+    {q:"4 pièces", n:"Kiwis", h:"Petits-déjeuners de Clarisse"},
+    {q:"1 kg", n:"Clémentines ou oranges", h:"Collations, dépannage sucré"},
+    {q:"450 g", n:"Fruits rouges surgelés", h:"Porridge du mercredi et bol du jeudi (300 g)"},
+    {q:"1 pièce", n:"Citron", h:"Saumon du jeudi"}
+  ]},
+  {cat:"Produits laitiers", icon:"🥛", items:[
+    {q:"1,5 kg", n:"Skyr nature 0 %", h:"1 kg pour les bols du lundi et du jeudi, le reste en collations"},
+    {q:"500 g", n:"Fromage blanc 3 %", h:"Collations du mercredi et du dimanche"},
+    {q:"8 pots", n:"Yaourts nature (2 packs de 4)", h:"Collations et compléments de repas"},
+    {q:"1 L", n:"Lait demi-écrémé", h:"450 ml pour les porridges + cafés"},
+    {q:"100 g", n:"Parmesan râpé", h:"20 g lundi soir, le reste tient longtemps"},
+    {q:"200 g", n:"Cheddar ou emmental râpé", h:"35 g mercredi soir, le reste pour gratins et dépannages"},
+    {q:"200 g", n:"Féta", h:"70 g jeudi midi"},
+    {q:"20 cl", n:"Crème fraîche légère 15 %", h:"Tacos, sauces"},
+    {q:"250 g", n:"Beurre", h:"Environ 30 g cette semaine — tient plusieurs semaines"}
+  ]},
+  {cat:"Matières grasses et épicerie", icon:"🫒", items:[
+    {q:"1 bouteille", n:"Huile d'olive", h:"Environ 6 c. à s. sur la semaine. Repère : 1 c. à s. = 90 kcal"},
+    {q:"350 g", n:"Beurre de cacahuète sans sucre ajouté", h:"15 g mercredi. Tient un mois"},
+    {q:"1 pot", n:"Miel", h:""},
+    {q:"200 ml", n:"Lait de coco", h:"Dahl du dimanche"},
+    {q:"1 lot", n:"Épices : paprika, cumin, curry, curcuma, herbes de Provence", h:"Le vrai levier goût sans calories"},
+    {q:"1 pot", n:"Moutarde", h:"Sandwich, vinaigrettes"},
+    {q:"1 bouteille", n:"Vinaigre balsamique", h:"Vinaigrette légère : 1 c. à c. d'huile + 2 c. à s. de balsamique"},
+    {q:"1 boîte", n:"Bouillon cube (légumes ou volaille)", h:"Riz, dahl, soupe"}
+  ]},
+  {cat:"Petits-déjeuners", icon:"🥣", items:[
+    {q:"—", n:"Flocons d'avoine, granola, skyr, lait, œufs, pain, bananes", h:"Déjà comptés dans les rayons ci-dessus"},
+    {q:"1 paquet", n:"Café ou thé", h:""}
+  ]},
+  {cat:"Collations", icon:"🥜", items:[
+    {q:"200 g", n:"Amandes nature non salées", h:"Portions de 15 g (Clarisse) et 30 g (Léo). Le sachet ne va pas sur la table"},
+    {q:"1 pack de 4", n:"Compotes sans sucres ajoutés", h:"Jeudi + dépannage"},
+    {q:"1 paquet", n:"Galettes de riz ou biscottes complètes", h:"Dépannage 16 h"},
+    {q:"1 tablette", n:"Chocolat noir 70 % (100 g)", h:"2 carrés = 20 g ≈ 110 kcal. Prévu, pas volé"}
+  ]},
+  {cat:"Aliments plaisir (planifiés)", icon:"🍕", items:[
+    {q:"1 pizza", n:"Pizza (surgelée qualité, ou commande)", h:"Vendredi soir. Si commande : on partage une grande plutôt que deux moyennes"},
+    {q:"1 paquet", n:"Chips 150 g", h:"Apéro du samedi. On sert dans un bol, on range le paquet"},
+    {q:"250 g", n:"Charcuterie ou fromage d'apéro", h:"Samedi soir uniquement"},
+    {q:"500 ml", n:"Glace", h:"2 à 3 portions dans la semaine, en dessert, pas devant la télé à la cuillère"},
+    {q:"—", n:"Boissons de la sortie", h:"Repère : 1 bière = 150 kcal, 1 verre de vin = 120 kcal, 1 cocktail = 250 kcal"}
+  ]}
+];
+
+/* --- Contenus texte ------------------------------------------------------ */
+const PHASES_CHEVILLE = [
+  {
+    t:"Phase 1 — cheville immobilisée", etat:"terminée", cls:"ok",
+    ok:["Haut du corps assis avec haltères légers","Gainage allongé sans appui sur les pieds","Respiration et mobilité de hanche"],
+    non:["Tout appui sur le pied blessé","Marche prolongée, station debout"],
+    med:"Cette phase est derrière toi : tu as l'appui complet."
+  },
+  {
+    t:"Phase 2 — reprise progressive", etat:"en cours", cls:"warn",
+    ok:["Renforcement du haut du corps, assise","Tronc au sol : pont fessier, dead bug, planche","Abduction de hanche allongée","Mobilité de cheville dans l'amplitude montrée par le kiné","Marche sur terrain plat, durée fixée par le kiné","Vélo d'appartement à résistance faible, si le kiné l'a validé"],
+    non:["Course à pied","Sauts, corde à sauter, pliométrie, burpees","Sports de pivot : padel, tennis, foot, danse","Marche en terrain irrégulier, sable, pente raide","Charges lourdes en squat ou fentes tant que le kiné ne l'a pas dit","Rester debout longtemps « pour bouger plus »"],
+    med:"C'est là que tu es aujourd'hui. Tout ce qui est marqué « à valider » attend une réponse claire du kiné."
+  },
+  {
+    t:"Phase 3 — après récupération complète", etat:"à venir", cls:"",
+    ok:["Marche longue, puis randonnée douce","Vélo extérieur","Renforcement debout complet : squats, fentes, montées de marche","Travail d'équilibre sur une jambe","Impacts très progressifs, puis course en alternance marche/course 1 min / 1 min"],
+    non:["Reprendre la course d'un coup à 30 minutes","Enchaîner deux séances d'impact dans la même semaine au début"],
+    med:"Le passage en phase 3 se décide avec le kiné, pas avec le calendrier ni avec la balance."
+  }
+];
+
+const ARRET = [
+  "Douleur vive, ou douleur au-delà de 3/10 pendant l'exercice",
+  "Gonflement de la cheville pendant ou après la séance",
+  "Cheville chaude au toucher le lendemain",
+  "Sensation d'instabilité ou de dérobement",
+  "Boiterie qui apparaît ou qui s'aggrave",
+  "Douleur qui persiste plus de 24 h après la séance"
+];
+
+const QUESTIONS_KINE = [
+  "Combien de minutes de marche continue puis-je faire par jour, aujourd'hui ?",
+  "Vélo d'appartement : autorisé ? À quelle résistance et pour combien de temps ?",
+  "Puis-je charger la cheville en squat ou en fente, et avec quel poids maximum ?",
+  "Quels exercices de proprioception puis-je faire seule à la maison ?",
+  "Dois-je porter une chevillère pendant l'activité physique ?",
+  "À quels signes dois-je reconnaître que j'en fais trop ?",
+  "Quand pourra-t-on envisager les impacts, puis la course ?"
+];
+
+const PRINCIPES = [
+  {t:"Une source de protéines à chaque repas", d:"Viande, poisson, œufs, laitages, légumineuses. C'est ce qui protège le muscle pendant la perte et ce qui cale le plus. Repère visuel : la paume de la main."},
+  {t:"La moitié de l'assiette en légumes", d:"Volume, fibres, satiété, presque pas de calories. C'est le levier n° 1 quand on veut manger beaucoup en perdant du poids."},
+  {t:"Les féculents restent, en portion mesurée", d:"Pâtes, riz, pain, pommes de terre : rien n'est supprimé. On pèse juste le cru une fois pour apprendre à quoi ressemble une portion, puis on n'a plus besoin de la balance."},
+  {t:"Les matières grasses se comptent à la cuillère", d:"L'huile est le seul aliment qui peut faire varier un plat de 300 kcal sans qu'on le voie. 1 c. à s. = 90 kcal. On la dose, on ne la supprime pas."},
+  {t:"On mange assez le matin et le midi", d:"La plupart des craquages du soir sont des déjeuners trop petits. Un vrai déjeuner évite trois grignotages."},
+  {t:"L'équilibre se joue sur la semaine", d:"Un repas plus riche ne casse rien. C'est la moyenne des 21 repas qui compte, pas un seul d'entre eux."},
+  {t:"Aucun rattrapage, jamais", d:"Pas de jeûne le lendemain, pas de séance punitive, pas de saut de repas. On revient simplement au repas suivant habituel."},
+  {t:"Boire, dormir, marcher", d:"1,5 à 2 L d'eau, 7 à 8 h de sommeil, et le maximum de pas que la cheville autorise. Ces trois-là pèsent autant que le contenu de l'assiette."}
+];
+
+const PLAISIR = [
+  {t:"1 à 2 repas plaisir par semaine, planifiés", d:"Ils sont déjà dans le planning : vendredi soir (pizza) et samedi soir (steak-frites ou sortie). Planifié veut dire attendu, pas subi."},
+  {t:"On ne « garde pas de la place »", d:"Sauter le déjeuner avant une pizza garantit d'en manger une et demie. On mange normalement toute la journée."},
+  {t:"On partage plutôt que de doubler", d:"Une grande pizza à deux, un dessert à deux, une portion de frites à deux. Le plaisir est dans les premières bouchées."},
+  {t:"Restaurant : le plat, pas le triptyque", d:"Entrée + plat + dessert + apéro + vin, c'est 1 800 kcal. Plat + un verre + un dessert partagé, c'est 900 kcal, et c'est la même soirée."},
+  {t:"Fast-food : le menu simple", d:"Un burger simple + petite frite + boisson zéro ≈ 700 kcal. Un menu maxi avec sauce et milkshake ≈ 1 500 kcal. Même restaurant, même plaisir, deux fois moins."},
+  {t:"Apéro : on décide avant, pas pendant", d:"2 verres et une petite assiette, servie dans un bol, paquet rangé. Alterner avec de l'eau pétillante."}
+];
+
+const SEMAINES_PLAISIR = [
+  ["Semaine calme","1 repas plaisir (vendredi soir)","Déficit tenu à 100 %","Perte attendue normale"],
+  ["Semaine normale","2 repas plaisir (vendredi + samedi)","Déficit tenu à ~85 %","Perte attendue normale, c'est le rythme du planning"],
+  ["Week-end de sortie","3 repas plaisir + apéro","Déficit tenu à ~60 %","Perte plus faible cette semaine, pas nulle. On ne change rien"],
+  ["Anniversaire ou vacances","Semaine libre","Objectif = maintien, pas perte","On reprend le rythme au retour, sans compensation"]
+];
+
+const SUIVI = [
+  {t:"La pesée", d:"Une fois par semaine, le <b>samedi matin</b> : au réveil, après être passé aux toilettes, avant de manger, sans vêtements. Toujours la même balance, au même endroit. Option plus fine : se peser tous les matins et ne regarder que la moyenne de la semaine."},
+  {t:"Les mensurations", d:"Une fois par mois : tour de taille (au niveau du nombril), tour de hanches, tour de cuisse, tour de bras. C'est souvent le tour de taille qui bouge quand la balance boude."},
+  {t:"Les photos", d:"Une fois par mois, même lumière, même tenue, de face et de profil. C'est la mesure qui vous convaincra quand les chiffres douteront."},
+  {t:"Lire les variations", d:"Le poids peut bouger de 1 à 2 kg en 24 h à cause de l'eau, du sel, des glucides, de la digestion, d'une grosse séance ou du cycle menstruel. <b>On compare des moyennes de semaine à des moyennes de semaine</b>, jamais deux jours entre eux."},
+  {t:"Le cycle de Clarisse", d:"Une rétention d'eau de 0,5 à 2 kg dans les jours qui précèdent les règles est normale et disparaît seule. On ne modifie rien, on ne conclut rien pendant cette période."},
+  {t:"En cas de stagnation", d:"Si la moyenne hebdomadaire ne bouge pas pendant <b>3 semaines consécutives</b> : on retire 100 à 150 kcal par jour, ou on ajoute de l'activité, jamais les deux en même temps. On ne descend jamais sous 1 300 kcal pour Clarisse, ni sous 1 900 kcal pour Léo."},
+  {t:"Perd-on du gras ou du muscle ?", d:"Bon signe : les charges en salle montent ou se maintiennent, les vêtements se desserrent, l'énergie tient. Mauvais signe : perte rapide (plus de 1 % du poids par semaine), performances qui s'effondrent, froid permanent, sommeil dégradé."}
+];
+
+const ETAPES_MOIS = [
+  {m:"Mois 1", t:"Installer, pas optimiser", d:"On met en place les 3 repas, les séances et la pesée hebdomadaire. Objectif : ne rien rater deux fois de suite. Perte attendue : 2 à 3 kg pour Léo, 1 à 1,5 kg pour Clarisse (dont un peu d'eau la première semaine)."},
+  {m:"Mois 2–3", t:"Automatiser", d:"Les portions se font à l'œil, les courses prennent 20 minutes. Léo monte en charge sur le renforcement. Clarisse suit la progression du kiné et allonge la marche. Perte cumulée : 5 à 7 kg / 3 à 4 kg."},
+  {m:"Mois 4–5", t:"Le premier palier", d:"Le corps s'allège, la dépense baisse : c'est le moment où la balance ralentit. C'est normal, pas un échec. Ajustement de 100 kcal si nécessaire. Léo approche des 77 kg."},
+  {m:"Mois 6–8", t:"Clarisse termine, cheville rétablie", d:"Avec la reprise de la marche, du vélo puis éventuellement de la course, la dépense remonte : Clarisse peut manger un peu plus tout en continuant à perdre. Objectif 51 kg atteignable dans cette fenêtre."},
+  {m:"Ensuite", t:"Maintien", d:"On remonte de 200 à 300 kcal par jour sur 3 à 4 semaines, on garde les séances, la pesée hebdomadaire et les repas plaisir planifiés. C'est la phase qui décide si les 10 kg reviennent ou non."}
+];
+
+const ERREURS = [
+  "Sauter un repas après un excès. C'est ce qui déclenche le cycle restriction → craquage.",
+  "Se peser tous les jours et réagir à chaque chiffre.",
+  "Supprimer une catégorie d'aliments entière (pain, fromage, sucre) : ça tient trois semaines.",
+  "Vouloir aller vite. Un déficit trop grand fait perdre du muscle et finit toujours par se rattraper.",
+  "Boire les calories sans les compter : jus, sodas, cafés sucrés, alcool.",
+  "Oublier l'huile. Trois cuillères à soupe « pour la cuisson », c'est 270 kcal invisibles.",
+  "Pour Clarisse : forcer sur la cheville pour « brûler plus ». Une rechute coûte deux mois de programme.",
+  "Pour Léo : enchaîner du cardio intensif tous les jours. Plus de fatigue, plus de faim, moins de muscle.",
+  "Comparer sa courbe à celle de l'autre. Léo perdra deux fois plus vite au début : c'est mécanique, pas une question de mérite.",
+  "Considérer qu'une semaine imparfaite est une semaine perdue. Une semaine imparfaite reste une semaine normale."
+];
+
+const CHECKLIST = [
+  "Protéines aux 3 repas",
+  "Légumes au déjeuner et au dîner",
+  "Petit-déjeuner pris",
+  "1,5 à 2 L d'eau",
+  "7 à 8 h de sommeil",
+  "Séances de la semaine faites (ou au moins le plancher minimum)",
+  "Pesée du samedi notée",
+  "Repas plaisir planifié et assumé",
+  "Aucun repas sauté pour compenser",
+  "Courses faites le week-end, boîtes du midi préparées"
+];
+
+const ACTIVITES_MAINTENANT = [
+  {t:"Marche à deux", d:"Terrain plat, durée fixée par le kiné. Léo ralentit son allure : ce n'est pas sa séance, c'est votre moment."},
+  {t:"Circuit haut du corps ensemble", d:"Même exercice, mêmes séries, charges différentes. Le seul format où vous êtes vraiment à égalité en ce moment."},
+  {t:"Batch cooking du dimanche", d:"45 minutes à deux, musique, et les boîtes de la semaine sont faites. C'est l'habitude qui sauve le plus de semaines."},
+  {t:"Vélo d'appartement côte à côte", d:"Clarisse en résistance faible si le kiné l'autorise, Léo en récupération active. Une série et un épisode."},
+  {t:"Étirements et mobilité à deux", d:"10 minutes le soir. Aucun impact, et ça rend le lendemain plus facile pour les deux."},
+  {t:"Courses à pied… au supermarché", d:"Faire les courses ensemble le samedi, sans liste dans la tête : la liste est sur cette page."},
+  {t:"Défi de couple hebdomadaire", d:"Une case chacun : Léo vise ses 8 000 pas quotidiens, Clarisse ses 4 séances. Celui qui rate invite l'autre au restaurant — le repas plaisir est déjà prévu."},
+  {t:"Cinéma, musée, jeux de société", d:"Sortir sans que ce soit alimentaire, c'est aussi une stratégie de perte de poids."}
+];
+
+const ACTIVITES_APRES = [
+  {t:"Randonnée douce", d:"1 h sur terrain régulier, puis on augmente le dénivelé sur plusieurs semaines."},
+  {t:"Vélo en duo", d:"Le sport idéal : Léo peut forcer sur les côtes, Clarisse reste à son rythme, vous roulez ensemble."},
+  {t:"Piscine", d:"Zéro impact, excellent pour la cheville, et facile à faire à deux."},
+  {t:"Salle de sport ensemble", d:"Même créneau, programmes différents. Deux fois par semaine suffisent."},
+  {t:"Course en alternance", d:"Quand la course est autorisée : Léo fait sa séance pendant que Clarisse fait son protocole marche/course, départ et arrivée communs."},
+  {t:"Padel, escalade, danse", d:"En dernier, et seulement avec le feu vert explicite du kiné : ce sont des sports de pivot."}
+];
+
+/* ==========================================================================
+   STOCKAGE
+   ========================================================================== */
+const MEM = {};
+const S = {
+  get(k,d){
+    if(k in MEM) return MEM[k];
+    try{ const v=localStorage.getItem("edt."+k); return v===null?d:JSON.parse(v);}catch(e){return d;}
+  },
+  set(k,v){ MEM[k]=v; try{ localStorage.setItem("edt."+k,JSON.stringify(v)); }catch(e){} },
+  del(k){ delete MEM[k]; try{ localStorage.removeItem("edt."+k);}catch(e){} }
+};
+
+/* ==========================================================================
+   OUTILS
+   ========================================================================== */
+const $ = (s,r)=> (r||document).querySelector(s);
+const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
+const jourAuj = ()=> JOURS[(new Date().getDay()+6)%7];
+const fmtD = s=> s ? s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(2,4) : s;
+
+function chk(key,label,hint){
+  const on = S.get("chk."+key,false);
+  return '<label class="chk"><input type="checkbox" data-chk="'+key+'"'+(on?" checked":"")+'>'
+    + '<span class="lb">'+label+(hint?'<span class="hint">'+hint+'</span>':'')+'</span></label>';
+}
+
+function tableau(entetes,lignes){
+  let h='<div class="tblwrap"><table><thead><tr>';
+  entetes.forEach(e=> h+='<th>'+e+'</th>');
+  h+='</tr></thead><tbody>';
+  lignes.forEach(l=>{ h+='<tr>'; l.forEach(c=> h+='<td>'+c+'</td>'); h+='</tr>'; });
+  return h+'</tbody></table></div>';
+}
+
+function blocSeance(id,s,who){
+  let h='<div class="exo"><div class="h"><b>'+s.titre+'</b>';
+  if(s.phase) h+='<span class="pill '+(who==="cla"?"cla":"leo")+'">'+s.phase+'</span>';
+  h+='<span class="meta">'+s.duree+' · '+s.intensite+'</span></div><div style="padding:14px">';
+  if(s.warn) h+='<div class="note dang"><b class="t">⚠️ À valider avant de commencer</b><p>'+s.warn+'</p></div>';
+  h+='<p style="font-size:13.5px"><strong>Échauffement.</strong> '+s.echauf+'</p>';
+  h+=tableau(["Exercice","Séries × répétitions","Récup.","Repère"],s.exos.map(e=>['<b>'+e[0]+'</b>',e[1],e[2],'<span style="font-size:13px">'+(e[3]||"")+'</span>']));
+  h+='<p style="font-size:13.5px;margin:10px 0 0"><strong>Progression.</strong> '+s.prog+'</p>';
+  return h+'</div></div>';
+}
+
+/* ==========================================================================
+   PAGES
+   ========================================================================== */
+function pageAccueil(){
+  const l=PROFILS.leo, c=PROFILS.clarisse;
+  let h='<div class="hero"><h1>Notre emploi du temps</h1>'
+   +'<p class="lead">Un programme à deux pour perdre environ 10 kg chacun, sans supprimer la pizza, sans transformer les soirées en corvée, et sans jamais faire prendre un risque à la cheville de Clarisse. Choisis ta page.</p></div>';
+
+  h+='<div class="who">';
+  [["leo",l],["clarisse",c]].forEach(([k,p])=>{
+    h+='<button class="whocard '+p.cls+'" data-go="'+k+'">'
+      +'<div class="av">'+p.emoji+'</div>'
+      +'<h3>'+p.nom+'</h3><div class="sub">'+p.sub+'</div>'
+      +'<div class="mini">'
+        +'<div>Aujourd\'hui<b>'+p.poids+' kg</b></div>'
+        +'<div>Objectif<b>'+p.cible+' kg</b></div>'
+        +'<div>Calories/jour<b>'+p.obj+'</b></div>'
+      +'</div>'
+      +'<div class="go">Voir son emploi du temps →</div></button>';
+  });
+  h+='</div>';
+
+  h+='<div class="grid g3" style="margin-top:16px">'
+   +'<button class="card" style="cursor:pointer;text-align:left" data-go="courses"><div class="pill">🛒 Liste de courses</div><h3 style="margin:10px 0 4px">Une semaine, deux personnes</h3><p style="margin:0;font-size:14px">Quantités exactes, rayon par rayon, cochables dans le magasin.</p></button>'
+   +'<button class="card" style="cursor:pointer;text-align:left" data-go="ensemble"><div class="pill duo">🤝 À deux</div><h3 style="margin:10px 0 4px">Ce qu\'on fait ensemble</h3><p style="margin:0;font-size:14px">Activités adaptées à la cheville, puis après la reprise.</p></button>'
+   +'<button class="card" style="cursor:pointer;text-align:left" data-go="suivi"><div class="pill ok">📉 Suivi</div><h3 style="margin:10px 0 4px">Poids et progression</h3><p style="margin:0;font-size:14px">Pesée du samedi, courbe, et quoi faire quand ça stagne.</p></button>'
+   +'</div>';
+
+  h+='<h2><span class="num">01</span>Où nous en sommes</h2>';
+  h+=tableau(["","Léo","Clarisse"],[
+    ["<b>Poids actuel</b>",l.poids+" kg",c.poids+" kg"],
+    ["<b>Taille</b>","1 m 72","1 m 53"],
+    ["<b>IMC (indicateur seulement)</b>",l.imc+" — surpoids",c.imc+" — léger surpoids"],
+    ["<b>Objectif</b>",l.cible+" kg (IMC 26,0)",c.cible+" kg (IMC 21,8)"],
+    ["<b>Métabolisme de base</b>","≈ "+l.mb+" kcal","≈ "+c.mb+" kcal"],
+    ["<b>Dépense quotidienne estimée</b>","≈ 2 700 – 2 800 kcal","≈ 1 650 – 1 750 kcal"],
+    ["<b>Apport visé</b>","<b>"+l.obj+" kcal</b>","<b>"+c.obj+" kcal</b>"],
+    ["<b>Protéines par jour</b>",l.prot,c.prot],
+    ["<b>Vitesse de perte réaliste</b>",l.vitesse,c.vitesse],
+    ["<b>Durée estimée pour −10 kg</b>","<b>"+l.duree+"</b>","<b>"+c.duree+"</b>"]
+  ]);
+
+  h+='<div class="note"><b class="t">Pourquoi ces durées sont différentes</b>'
+   +'<p>Léo est plus grand, plus lourd et s\'entraîne 5 fois par semaine : sa dépense quotidienne est presque le double de celle de Clarisse. Clarisse est petite, actuellement peu mobile, et son métabolisme de base est de 1 280 kcal — descendre beaucoup plus bas que 1 400 kcal serait contre-productif. Sa perte sera plus lente maintenant et <strong>s\'accélérera quand la cheville sera rétablie</strong>, parce que sa dépense remontera de 200 à 300 kcal par jour. Ce n\'est pas une question de motivation, c\'est de l\'arithmétique.</p></div>';
+
+  h+='<h2><span class="num">02</span>Les quatre règles du programme</h2>';
+  h+='<div class="grid g2">'
+    +'<div class="card"><div class="pill ok">Règle 1</div><h3>Rien n\'est interdit</h3><p style="margin:0">Pizza, burger, fromage, pain, chocolat, apéro : tout est dans le planning. Ce qui change, c\'est la fréquence et la portion, pas la liste des aliments.</p></div>'
+    +'<div class="card"><div class="pill ok">Règle 2</div><h3>Aucun rattrapage</h3><p style="margin:0">Un gros repas ne se compense jamais : ni jeûne, ni repas sauté, ni séance punitive. On reprend simplement le repas suivant comme prévu.</p></div>'
+    +'<div class="card"><div class="pill warn">Règle 3</div><h3>La cheville avant tout</h3><p style="margin:0">L\'ordre des priorités est : récupération, santé, activité physique, perte de poids. Dans cet ordre. Aucun exercice n\'est proposé à Clarisse parce qu\'il ferait maigrir plus vite.</p></div>'
+    +'<div class="card"><div class="pill">Règle 4</div><h3>Une semaine imparfaite reste normale</h3><p style="margin:0">Le planning existe en version A (semaine normale) et version B (semaine fatiguée). Rater une séance, c\'est passer en version B, pas échouer.</p></div>'
+    +'</div>';
+
+  h+='<h2><span class="num">03</span>La semaine en un coup d\'œil</h2>';
+  h+=tableau(["Jour","Léo","Clarisse","Ensemble","Soirée"],JOURS.map(j=>{
+    const auj = j===jourAuj();
+    return [(auj?'<b>'+j+' ★</b>':'<b>'+j+'</b>'), SEM_LEO_A[j].tag, SEM_CLA_A[j].tag, ENSEMBLE_SEM[j], SOIREES[j].cla];
+  }));
+  h+='<p style="font-size:13px">★ aujourd\'hui. Version « semaine normale ». La version allégée est sur chaque page personnelle.</p>';
+  return h;
+}
+
+function pagePersonne(key){
+  const p = PROFILS[key], est = key==="leo";
+  const mode = S.get("mode."+key,"A");
+  const sem = est ? (mode==="A"?SEM_LEO_A:SEM_LEO_B) : (mode==="A"?SEM_CLA_A:SEM_CLA_B);
+  const seances = est ? SEANCES_LEO : SEANCES_CLA;
+  const cls = p.cls;
+
+  let h='<div class="row" style="margin-bottom:6px"><span class="pill '+cls+'">'+p.emoji+' '+p.nom+'</span>'
+    +'<button class="btn sm" data-go="'+(est?"clarisse":"leo")+'">Voir la page de '+(est?"Clarisse":"Léo")+' →</button></div>';
+  h+='<h1>Emploi du temps de '+p.nom+'</h1><p class="lead">'+p.sub+'</p>';
+
+  h+='<div class="grid g4" style="margin:18px 0">'
+    +'<div class="stat"><div class="k">Calories / jour</div><div class="v">'+p.obj+'</div><div class="d">kcal, fourchette</div></div>'
+    +'<div class="stat"><div class="k">Protéines</div><div class="v">'+p.prot+'</div><div class="d">par jour</div></div>'
+    +'<div class="stat"><div class="k">Rythme</div><div class="v" style="font-size:18px">'+p.vitesse.replace(" / semaine","")+'</div><div class="d">par semaine</div></div>'
+    +'<div class="stat"><div class="k">Objectif</div><div class="v">'+p.cible+' kg</div><div class="d">'+p.duree+'</div></div>'
+    +'</div>';
+
+  if(!est){
+    h+='<div class="note dang"><b class="t">⚠️ Règle absolue</b><p>Tout ce qui suit est un cadre, pas une prescription. <strong>Le programme du kiné passe avant cette page, toujours.</strong> Si un exercice n\'a pas été validé par lui, il attend. Aucune séance ici n\'est proposée pour « brûler plus » : la priorité est la récupération de la cheville.</p></div>';
+  }
+
+  h+='<h2><span class="num">01</span>Ma semaine</h2>';
+  h+='<div class="switch" data-mode="'+key+'">'
+    +'<button data-m="A" aria-pressed="'+(mode==="A")+'">Semaine normale</button>'
+    +'<button data-m="B" aria-pressed="'+(mode==="B")+'">Semaine chargée / fatiguée</button></div>';
+  if(mode==="B"){
+    h+='<div class="note ok"><b class="t">Version allégée — et c\'est très bien</b><p>'
+      +(est
+        ? "Deux séances suffisent à conserver le muscle. Le reste de la semaine, l'objectif est simplement de marcher 7 000 à 8 000 pas par jour. Côté assiette : on garde les protéines et les légumes, on simplifie tout le reste (surgelés, plats préparés corrects, œufs)."
+        : "Une seule séance de 20 minutes suffit à maintenir. Les soirs de stream ou de fatigue sont des soirs de repos, pas des soirs ratés. Côté assiette : protéines + légumes + un féculent, même en version rapide.")
+      +'</p></div>';
+  }
+
+  h+='<div class="legend">'
+    +'<span><i style="background:var(--leo)"></i>Sport</span>'
+    +'<span><i style="background:var(--ok)"></i>Repas</span>'
+    +'<span><i style="background:var(--duo)"></i>À deux</span>'
+    +'<span>★ aujourd\'hui</span></div>';
+
+  h+='<div class="days">';
+  JOURS.forEach(j=>{
+    const auj = j===jourAuj();
+    const jk = j.toLowerCase();
+    const r = REPAS[jk];
+    const s = sem[j];
+    const seance = s.sport ? seances[s.sport] : null;
+    h+='<div class="day'+(auj?" today open":"")+'">'
+      +'<button class="dayhead"><span class="dayname">'+j+(auj?' ★':'')+'</span>'
+      +'<span class="daytag">· '+s.tag+'</span><span class="chev">▼</span></button>'
+      +'<div class="daybody">';
+
+    /* sport */
+    h+='<div class="slot"><div class="t">'+(s.sport?s.h:"Sport")+'</div><div class="c">'
+      +'<b>'+(seance? seance.titre : s.tag)+'</b>'
+      +'<p>'+(seance? seance.duree+" · "+seance.intensite : (est?"Journée sans séance. Marcher reste la meilleure chose à faire.":"Pas de séance. Le repos fait partie du programme."))+'</p>'
+      +(seance?'<div class="q">Détail de la séance plus bas sur cette page.</div>':'')
+      +'</div></div>';
+
+    /* repas */
+    [["Petit-déj.","pdj"],["Déjeuner","dej"],["Collation","col"],["Dîner","din"]].forEach(([lab,cle])=>{
+      const m = r[cle];
+      h+='<div class="slot"><div class="t">'+lab+'</div><div class="c">'
+        +'<b>'+m.n+'</b><p>'+(est?m.leo:m.cla)+'</p>'
+        +'<div class="q">'+(est?m.kl:m.kc)+(m.tip?' · '+m.tip:'')+'</div>'
+        +'</div></div>';
+    });
+
+    /* ensemble + soirée */
+    if(ENSEMBLE_SEM[j]!=="—"){
+      h+='<div class="slot"><div class="t">À deux</div><div class="c"><b>'+ENSEMBLE_SEM[j]+'</b></div></div>';
+    }
+    h+='<div class="slot"><div class="t">Soirée</div><div class="c"><b>'+(est?SOIREES[j].leo:SOIREES[j].cla)+'</b></div></div>';
+
+    /* cases à cocher */
+    h+='<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line2)">'
+      + chk(key+"."+mode+"."+j+".sport", s.sport?"Séance faite":"Journée de repos respectée")
+      + chk(key+"."+mode+"."+j+".repas","Repas de la journée tenus")
+      + '</div>';
+
+    h+='</div></div>';
+  });
+  h+='</div>';
+  h+='<div class="row" style="margin-top:12px"><button class="btn sm" data-reset="'+key+'">Décocher la semaine</button>'
+    +'<span style="font-size:12.5px;color:var(--ink3)">Les cases restent cochées sur cet appareil.</span></div>';
+
+  /* séances détaillées */
+  h+='<h2><span class="num">02</span>Le détail des séances</h2>';
+  const vues = {};
+  JOURS.forEach(j=>{ const k2=sem[j].sport; if(k2 && !vues[k2]){ vues[k2]=1; h+=blocSeance(k2,seances[k2],cls); }});
+  if(est){
+    h+='<div class="note"><b class="t">Les garde-fous de Léo</b><ul>'
+      +'<li>Jamais plus de <strong>2 séances de cardio intensif</strong> par semaine (le fractionné du mardi, éventuellement les relances du vélo).</li>'
+      +'<li><strong>Un jour de repos complet</strong> (mercredi) et un jour de repos actif (dimanche), non négociables.</li>'
+      +'<li>Une semaine allégée à −30 % de volume toutes les 6 semaines.</li>'
+      +'<li>Si le sommeil se dégrade ou que les charges baissent deux semaines de suite : c\'est de la fatigue, pas un manque de volonté. On retire une séance.</li>'
+      +'</ul></div>';
+  }
+
+  if(!est){
+    h+='<h2><span class="num">03</span>Les trois phases de la cheville</h2>';
+    h+='<div class="grid g3">';
+    PHASES_CHEVILLE.forEach(ph=>{
+      h+='<div class="card"><div class="pill '+(ph.cls||"")+'">'+ph.etat+'</div>'
+        +'<h3>'+ph.t+'</h3>'
+        +'<h4 style="color:var(--ok)">Possible</h4><ul style="font-size:13.5px">'+ph.ok.map(x=>'<li>'+x+'</li>').join("")+'</ul>'
+        +'<h4 style="color:var(--dang)">À éviter</h4><ul style="font-size:13.5px">'+ph.non.map(x=>'<li>'+x+'</li>').join("")+'</ul>'
+        +'<p style="font-size:13px;margin:0"><em>'+ph.med+'</em></p></div>';
+    });
+    h+='</div>';
+
+    h+='<div class="grid g2" style="margin-top:16px">';
+    h+='<div class="card"><div class="pill dang">Arrêter immédiatement</div><h3>Les signes qui font stopper</h3><ul>'
+      +ARRET.map(x=>'<li>'+x+'</li>').join("")+'</ul><p style="margin:0;font-size:13.5px">Si l\'un d\'eux apparaît : on arrête la séance, on glace si le kiné l\'a conseillé, et on le lui signale à la séance suivante.</p></div>';
+    h+='<div class="card"><div class="pill warn">À demander</div><h3>Les questions à poser au kiné</h3><ol>'
+      +QUESTIONS_KINE.map(x=>'<li>'+x+'</li>').join("")+'</ol><p style="margin:0;font-size:13.5px">Tant que ces réponses manquent, on reste sur la version la plus prudente du planning.</p></div>';
+    h+='</div>';
+
+    h+='<h2><span class="num">04</span>Pourquoi tes soirées restent libres</h2>';
+    h+='<p>Tu rentres vers 18 h. Le planning ne prend que <strong>3 à 4 créneaux de 25 minutes</strong> par semaine, jamais deux soirs de suite, et il laisse <strong>mardi et jeudi entièrement libres pour streamer</strong>. Le samedi matin remplace une soirée. Une séance de 25 minutes tient entre le retour à la maison et le dîner : 18 h 45 – 19 h 10.</p>';
+    h+='<div class="note ok"><b class="t">Le plancher minimum</b><p>Une semaine où tu ne fais qu\'<strong>une seule séance de 20 minutes</strong> est une semaine réussie. Le muscle se maintient avec très peu. Ce qui compte le plus dans ton cas, c\'est l\'assiette et la marche autorisée par le kiné.</p></div>';
+  }
+  return h;
+}
+
+function pageEnsemble(){
+  let h='<h1>Ce qu\'on fait ensemble</h1><p class="lead">Perdre du poids chacun de son côté marche moins bien que de le faire à deux. Voici ce qui est possible <strong>maintenant</strong>, avec la cheville en rééducation, puis ce qui s\'ouvrira ensuite.</p>';
+
+  h+='<h2><span class="num">01</span>Maintenant — cheville en phase 2</h2>';
+  h+='<div class="grid g2">'+ACTIVITES_MAINTENANT.map(a=>'<div class="card"><h3 style="margin-top:0">'+a.t+'</h3><p style="margin:0">'+a.d+'</p></div>').join("")+'</div>';
+
+  h+='<h2><span class="num">02</span>Après la reprise complète</h2>';
+  h+='<div class="grid g2">'+ACTIVITES_APRES.map(a=>'<div class="card"><h3 style="margin-top:0">'+a.t+'</h3><p style="margin:0">'+a.d+'</p></div>').join("")+'</div>';
+
+  h+='<h2><span class="num">03</span>Le rituel de la semaine</h2>';
+  h+=tableau(["Quand","Quoi","Pourquoi ça tient"],[
+    ["<b>Mercredi soir</b>","Cuisine à deux, on prépare les boîtes du jeudi","30 minutes qui évitent le sandwich acheté à midi"],
+    ["<b>Vendredi soir</b>","Repas plaisir, pizza et film","Le repère de la semaine : il est attendu, donc il n'est pas volé"],
+    ["<b>Samedi 11 h</b>","Séance mixte 30 minutes","Le seul créneau sportif vraiment partagé pour l'instant"],
+    ["<b>Samedi matin</b>","Pesée, tous les deux, même balance","Deux chiffres notés, aucune comparaison entre eux"],
+    ["<b>Dimanche après-midi</b>","Marche à deux, durée fixée par le kiné","Le meilleur moment de la semaine pour la cheville"],
+    ["<b>Dimanche soir</b>","Batch cooking : riz, légumes lavés, boîtes","La semaine se gagne ici, pas le mercredi à 19 h"]
+  ]);
+
+  h+='<h2><span class="num">04</span>Le défi de couple</h2>';
+  h+='<div class="card"><p>Un objectif chacun, adapté à sa situation, comptabilisé sur la semaine :</p>'
+   +'<div class="grid g2"><div><div class="pill leo">Léo</div><ul><li>8 000 pas par jour minimum</li><li>4 séances sur 5 réalisées</li><li>Pas plus de 2 repas plaisir</li></ul></div>'
+   +'<div><div class="pill cla">Clarisse</div><ul><li>3 séances sur 4 réalisées</li><li>Marche quotidienne autorisée respectée (ni moins, ni plus)</li><li>Petit-déjeuner pris 7 jours sur 7</li></ul></div></div>'
+   +'<p style="margin:0"><strong>Celui qui rate paie le repas plaisir du vendredi.</strong> Et le repas plaisir a lieu quoi qu\'il arrive.</p></div>';
+  return h;
+}
+
+function pageCourses(){
+  const tot = COURSES.reduce((a,c)=>a+c.items.length,0);
+  const done = COURSES.reduce((a,c)=>a+c.items.filter(i=>S.get("chk.crs."+i.n,false)).length,0);
+  let h='<h1>Liste de courses</h1><p class="lead">Une semaine complète, pour deux personnes, avec les quantités exactes du planning. Tout se trouve dans un supermarché classique. Coche au fur et à mesure : les cases restent sur ton téléphone.</p>';
+
+  h+='<div class="card" style="margin:16px 0"><div class="row" style="justify-content:space-between">'
+    +'<div><div class="k" style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);font-weight:700">Panier</div>'
+    +'<div style="font-size:22px;font-weight:700"><span id="crsN">'+done+'</span> / '+tot+' articles</div></div>'
+    +'<button class="btn sm" data-resetcrs="1">Tout décocher</button></div>'
+    +'<div class="bar"><i id="crsBar" style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div></div>';
+
+  h+='<div class="note"><b class="t">Budget et conservation</b><p>Compter environ <strong>85 à 100 € pour la semaine à deux</strong> selon l\'enseigne. Une partie de la liste (granola, flocons, huile, épices, beurre de cacahuète, chocolat) tient 3 à 4 semaines : les semaines suivantes coûteront moins cher. Les surgelés (haricots verts, brocoli, fruits rouges, saumon) sont aussi bons nutritionnellement que le frais et évitent le gaspillage.</p></div>';
+
+  h+='<div class="grid g2">';
+  COURSES.forEach(c=>{
+    h+='<div class="card"><h3 style="margin-top:0">'+c.icon+' '+c.cat+'</h3>';
+    c.items.forEach(i=>{
+      const lab='<span class="qty">'+i.q+'</span> — '+i.n;
+      h+=chk("crs."+i.n,lab,i.h);
+    });
+    h+='</div>';
+  });
+  h+='</div>';
+
+  h+='<h2><span class="num">01</span>Ce qui se prépare le dimanche</h2>';
+  h+=tableau(["À faire","Temps","Ce que ça évite"],[
+    ["Cuire 400 g de riz et le mettre en boîtes","20 min","Le riz oublié du mardi soir"],
+    ["Laver et couper les crudités (carottes, concombre, tomates)","10 min","Le paquet de chips en rentrant"],
+    ["Cuire 6 œufs durs","12 min","La collation improvisée"],
+    ["Sortir les portions de viande du congélateur pour lundi et mardi","2 min","La commande à emporter du lundi soir"],
+    ["Préparer les 2 boîtes du lundi midi","15 min","Le sandwich de la boulangerie à 9 €"]
+  ]);
+
+  h+='<h2><span class="num">02</span>Les repères de portion sans balance</h2>';
+  h+=tableau(["Aliment","Repère visuel","Équivalent"],[
+    ["Viande, poisson","La paume de la main, sans les doigts","≈ 120 – 150 g"],
+    ["Féculents cuits","Un poing fermé","≈ 150 g cuits, soit 50 g crus"],
+    ["Légumes","Les deux mains en coupe","≈ 200 g, à volonté"],
+    ["Fromage","Deux doigts","≈ 30 g"],
+    ["Huile","Une cuillère à soupe","90 kcal — c'est le piège n° 1"],
+    ["Oléagineux","Une petite poignée fermée","≈ 25 g, 150 kcal"],
+    ["Chocolat noir","Deux carrés","≈ 20 g, 110 kcal"]
+  ]);
+  h+='<p style="font-size:13.5px">Pesez le cru pendant deux semaines seulement. Après, l\'œil suffit, et la balance retourne dans le placard.</p>';
+  return h;
+}
+
+function pageSuivi(){
+  let h='<h1>Suivi</h1><p class="lead">Une pesée par semaine, le samedi matin. On note, on ne commente pas. Ce sont les moyennes qui parlent, jamais un chiffre isolé.</p>';
+
+  h+='<div class="grid g2" style="margin:18px 0">';
+  ["leo","clarisse"].forEach(k=>{
+    const p=PROFILS[k], e=S.get("poids."+k,[]);
+    const dernier = e.length? e[e.length-1].p : p.poids;
+    const perdu = Math.round((p.poids-dernier)*10)/10;
+    const pct = Math.max(0,Math.min(100,Math.round(perdu/(p.poids-p.cible)*100)));
+    h+='<div class="card"><div class="row" style="justify-content:space-between"><span class="pill '+p.cls+'">'+p.emoji+' '+p.nom+'</span>'
+      +'<span style="font-size:13px;color:var(--ink3)">'+p.poids+' kg → '+p.cible+' kg</span></div>'
+      +'<div style="font-size:34px;font-weight:700;letter-spacing:-.03em;margin:8px 0 0">'+dernier.toFixed(1).replace(".",",")+' <span style="font-size:16px;color:var(--ink3)">kg</span></div>'
+      +'<div style="font-size:13.5px;color:var(--ink3)">'+(perdu>0?("−"+perdu.toFixed(1).replace(".",",")+" kg depuis le départ · reste "+((dernier-p.cible).toFixed(1)).replace(".",",")+" kg"):"Aucune pesée enregistrée pour l\'instant")+'</div>'
+      +'<div class="bar '+p.cls+'"><i style="width:'+pct+'%"></i></div>'
+      +'<div style="font-size:12.5px;color:var(--ink3)">'+pct+' % du chemin</div>'
+      +chartSVG(k)
+      +'<div class="row" style="margin-top:10px;align-items:flex-end">'
+        +'<div><label class="fl">Date</label><input type="date" data-d="'+k+'"></div>'
+        +'<div><label class="fl">Poids (kg)</label><input type="number" step="0.1" min="30" max="200" data-p="'+k+'" style="width:110px"></div>'
+        +'<button class="btn pri" data-add="'+k+'">Ajouter</button>'
+      +'</div>'
+      + (e.length? '<div style="margin-top:10px;font-size:13px;color:var(--ink3)">'+e.slice(-6).reverse().map((x,i)=>'<div class="row" style="justify-content:space-between;border-top:1px solid var(--line2);padding:4px 0"><span>'+fmtD(x.d)+'</span><span><b style="color:var(--ink)">'+String(x.p).replace(".",",")+' kg</b> <button class="btn sm" data-del="'+k+'|'+x.d+'" style="padding:1px 7px">✕</button></span></div>').join("")+'</div>' : '')
+      +'</div>';
+  });
+  h+='</div>';
+
+  h+='<h2><span class="num">01</span>Comment on mesure</h2>';
+  h+='<div class="grid g2">'+SUIVI.map(s=>'<div class="card"><h3 style="margin-top:0">'+s.t+'</h3><p style="margin:0">'+s.d+'</p></div>').join("")+'</div>';
+
+  h+='<h2><span class="num">02</span>Ce qui fait bouger la balance sans que ce soit du gras</h2>';
+  h+=tableau(["Cause","Effet sur la balance","Combien de temps"],[
+    ["Repas salé la veille","+0,5 à +1,5 kg d'eau","1 à 3 jours"],
+    ["Gros repas riche en glucides","+0,5 à +1 kg (glycogène + eau)","1 à 2 jours"],
+    ["Séance intense inhabituelle","+0,5 à +1 kg (inflammation, réparation)","2 à 3 jours"],
+    ["Digestion / transit lent","+0,3 à +1 kg","Variable"],
+    ["Cycle menstruel (Clarisse)","+0,5 à +2 kg avant les règles","3 à 6 jours"],
+    ["Alcool","+0,5 à +1 kg","1 à 2 jours"],
+    ["Manque de sommeil","Rétention et faim accrue","Tant que ça dure"]
+  ]);
+
+  h+='<h2><span class="num">03</span>Progression sur plusieurs mois</h2>';
+  h+='<div class="grid g2">'+ETAPES_MOIS.map(e=>'<div class="card"><div class="pill">'+e.m+'</div><h3>'+e.t+'</h3><p style="margin:0">'+e.d+'</p></div>').join("")+'</div>';
+  return h;
+}
+
+function chartSVG(k){
+  const e=S.get("poids."+k,[]);
+  if(e.length<2) return '<div style="height:70px;display:grid;place-items:center;color:var(--ink3);font-size:12.5px;border:1px dashed var(--line);border-radius:10px;margin-top:12px">La courbe apparaît à partir de 2 pesées</div>';
+  const pts=e.slice(-16);
+  const vals=pts.map(x=>x.p);
+  const mn=Math.min.apply(null,vals)-0.6, mx=Math.max.apply(null,vals)+0.6;
+  const W=300,H=90,P=4;
+  const d=pts.map((x,i)=>{
+    const px=P+ i*(W-2*P)/(pts.length-1);
+    const py=P+ (mx-x.p)/(mx-mn||1)*(H-2*P);
+    return (i?"L":"M")+px.toFixed(1)+" "+py.toFixed(1);
+  }).join(" ");
+  const col = k==="leo"?"var(--leo)":"var(--cla)";
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="height:90px;margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)">'
+   +'<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+   +'</svg><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)"><span>'+fmtD(pts[0].d)+'</span><span>'+fmtD(pts[pts.length-1].d)+'</span></div>';
+}
+
+function pageGuide(){
+  let h='<h1>Le guide</h1><p class="lead">Les principes qui font tenir le programme quand la motivation, elle, ne tient plus.</p>';
+
+  h+='<h2><span class="num">01</span>Les huit principes alimentaires</h2>';
+  h+='<div class="grid g2">'+PRINCIPES.map((p,i)=>'<div class="card"><div class="pill">'+String(i+1).padStart(2,"0")+'</div><h3>'+p.t+'</h3><p style="margin:0">'+p.d+'</p></div>').join("")+'</div>';
+
+  h+='<h2><span class="num">02</span>Les repas plaisir</h2>';
+  h+='<div class="grid g2">'+PLAISIR.map(p=>'<div class="card"><h3 style="margin-top:0">'+p.t+'</h3><p style="margin:0">'+p.d+'</p></div>').join("")+'</div>';
+  h+='<h3>Ce que donnent différentes semaines</h3>';
+  h+=tableau(["Type de semaine","Repas plaisir","Déficit tenu","Résultat"],SEMAINES_PLAISIR.map(l=>['<b>'+l[0]+'</b>',l[1],l[2],l[3]]));
+  h+='<div class="note ok"><b class="t">L\'arithmétique qui rassure</b><p>Le déficit hebdomadaire de Léo est d\'environ 3 500 kcal, celui de Clarisse d\'environ 2 000 kcal. Une pizza à 900 kcal au lieu d\'un dîner à 650 kcal, c\'est <strong>250 kcal de plus</strong> — soit 7 % du déficit de la semaine. Un vendredi soir de pizza ne peut pas annuler une semaine. Ce qui annule une semaine, c\'est le lundi de culpabilité qui suit.</p></div>';
+
+  h+='<h2><span class="num">03</span>Adapter les portions entre nous</h2>';
+  h+='<p>Le principe qui rend le programme vivable : <strong>un seul plat, deux assiettes différentes</strong>. On ne cuisine jamais deux repas.</p>';
+  h+=tableau(["Élément du plat","Léo","Clarisse","Règle"],[
+    ["Féculent cru","80 – 100 g","50 – 70 g","C'est ici que se fait 80 % de l'écart"],
+    ["Viande / poisson","150 – 180 g","110 – 130 g","Un peu plus pour Léo, pas le double"],
+    ["Légumes","200 g et plus","200 g et plus","Identique, à volonté"],
+    ["Matière grasse","1 c. à s.","1 c. à c.","Le second levier, invisible et puissant"],
+    ["Fromage","20 – 30 g","10 – 20 g",""],
+    ["Pain","80 g","40 g",""],
+    ["Collation","1 fruit + 30 g d'oléagineux","1 fruit + 15 g d'oléagineux",""]
+  ]);
+
+  h+='<h2><span class="num">04</span>Les erreurs qui font échouer</h2>';
+  h+='<div class="card"><ol>'+ERREURS.map(e=>'<li>'+e+'</li>').join("")+'</ol></div>';
+
+  h+='<h2><span class="num">05</span>Le côté psychologique</h2>';
+  h+='<div class="note"><b class="t">Le cycle à casser</b><p style="font-size:15px"><strong>Restriction → frustration → craquage → culpabilité → restriction.</strong></p>'
+   +'<p>Ce cycle ne se casse pas par la volonté, il se casse en supprimant la première case. Si rien n\'est interdit, il n\'y a rien à transgresser. C\'est pour ça que la pizza est <em>dans</em> le planning et pas <em>malgré</em> le planning.</p>'
+   +'<p style="margin:0">Trois phrases à retenir, en cas de gros repas : <strong>aucune punition, aucun jeûne, aucune séance de rattrapage.</strong> Le repas suivant est normal. C\'est tout ce qu\'il y a à faire.</p></div>';
+
+  h+='<h2><span class="num">06</span>La checklist des habitudes</h2>';
+  h+='<p>Dix habitudes. Si huit sont cochées en fin de semaine, la semaine est réussie — quel que soit le chiffre de la balance.</p>';
+  h+='<div class="card">'+CHECKLIST.map((c,i)=>chk("hab."+i,c)).join("")
+    +'<div class="row" style="margin-top:10px"><button class="btn sm" data-resethab="1">Nouvelle semaine</button></div></div>';
+  return h;
+}
+
+/* ==========================================================================
+   ROUTEUR
+   ========================================================================== */
+const PAGES = [
+  ["accueil","Accueil",pageAccueil],
+  ["leo","Léo",pagePersonne],
+  ["clarisse","Clarisse",pagePersonne],
+  ["ensemble","À deux",pageEnsemble],
+  ["courses","Liste de courses",pageCourses],
+  ["suivi","Suivi",pageSuivi],
+  ["guide","Le guide",pageGuide]
+];
+
+function renderTabs(actif){
+  $("#tabs").innerHTML = PAGES.map(p=>'<button data-go="'+p[0]+'"'+(p[0]===actif?' aria-current="true"':'')+'>'+p[1]+'</button>').join("");
+}
+
+let COURANT = "accueil";
+
+function route(id){
+  if(!id){
+    const h = (location.hash||"").replace(/^#\/?/,"");
+    id = PAGES.some(p=>p[0]===h) ? h : COURANT;
+  }
+  const page = PAGES.find(p=>p[0]===id) || PAGES[0];
+  id = page[0];
+  COURANT = id;
+  renderTabs(id);
+  const html = (id==="leo"||id==="clarisse") ? page[2](id) : page[2]();
+  const app = $("#app");
+  app.innerHTML = '<section class="page on">'+html+'</section>';
+  window.scrollTo({top:0,behavior:"auto"});
+  document.title = (id==="accueil"?"Emploi du temps Léo / Clarisse":page[1]+" — Emploi du temps");
+}
+
+function go(id){
+  COURANT = id;
+  try{ if(location.hash !== "#/"+id) history.replaceState(null,"","#/"+id); }catch(e){}
+  route(id);
+}
+
+/* ==========================================================================
+   ÉVÉNEMENTS
+   ========================================================================== */
+document.addEventListener("click",function(ev){
+  const t = ev.target.closest("[data-go],[data-m],[data-reset],[data-resetcrs],[data-resethab],[data-add],[data-del],.dayhead");
+  if(!t) return;
+
+  if(t.dataset.go){ go(t.dataset.go); return; }
+
+  if(t.classList.contains("dayhead")){ t.parentElement.classList.toggle("open"); return; }
+
+  if(t.dataset.m){
+    const key = t.closest("[data-mode]").dataset.mode;
+    S.set("mode."+key,t.dataset.m); route(); return;
+  }
+
+  if(t.dataset.reset){
+    const k=t.dataset.reset, m=S.get("mode."+k,"A");
+    JOURS.forEach(j=>{ S.del("chk."+k+"."+m+"."+j+".sport"); S.del("chk."+k+"."+m+"."+j+".repas"); });
+    route(); return;
+  }
+
+  if(t.dataset.resetcrs){
+    COURSES.forEach(c=>c.items.forEach(i=>S.del("chk.crs."+i.n)));
+    route(); return;
+  }
+
+  if(t.dataset.resethab){
+    CHECKLIST.forEach((c,i)=>S.del("chk.hab."+i));
+    route(); return;
+  }
+
+  if(t.dataset.add){
+    const k=t.dataset.add;
+    const dEl=$('[data-d="'+k+'"]'), pEl=$('[data-p="'+k+'"]');
+    const d=dEl.value, p=parseFloat(pEl.value);
+    if(!d || isNaN(p)){ alert("Indique une date et un poids."); return; }
+    const arr=S.get("poids."+k,[]).filter(x=>x.d!==d);
+    arr.push({d:d,p:Math.round(p*10)/10});
+    arr.sort((a,b)=> a.d<b.d?-1:1);
+    S.set("poids."+k,arr); route(); return;
+  }
+
+  if(t.dataset.del){
+    const parts=t.dataset.del.split("|");
+    S.set("poids."+parts[0], S.get("poids."+parts[0],[]).filter(x=>x.d!==parts[1]));
+    route(); return;
+  }
+});
+
+document.addEventListener("change",function(ev){
+  const i=ev.target;
+  if(i.matches("input[data-chk]")){
+    S.set("chk."+i.dataset.chk, i.checked);
+    if(i.dataset.chk.indexOf("crs.")===0) majPanier();
+  }
+});
+
+function majPanier(){
+  const n=$("#crsN"); if(!n) return;
+  const tot=COURSES.reduce((a,c)=>a+c.items.length,0);
+  const done=COURSES.reduce((a,c)=>a+c.items.filter(x=>S.get("chk.crs."+x.n,false)).length,0);
+  n.textContent=done;
+  $("#crsBar").style.width=(tot?Math.round(done/tot*100):0)+"%";
+}
+
+$("#theme").addEventListener("click",function(){
+  const cur=document.documentElement.getAttribute("data-theme");
+  const next = cur==="dark" ? "light" : cur==="light" ? "" : "dark";
+  if(next) document.documentElement.setAttribute("data-theme",next);
+  else document.documentElement.removeAttribute("data-theme");
+  S.set("theme",next);
+});
+
+const th=S.get("theme","");
+if(th) document.documentElement.setAttribute("data-theme",th);
+
+window.addEventListener("hashchange",function(){ route(); });
+route();
+</script>
+</body>
+</html>
