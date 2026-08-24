@@ -247,17 +247,19 @@ footer p{color:var(--ink3);font-size:13px}
 const PROFILS = {
   leo: {
     nom:"Léo", emoji:"🚴", cls:"leo",
-    sub:"24 ans · 1 m 72 · bureau assis · vélo &amp; course",
+    sub:"24 ans · 1 m 72 · bureau assis · haltères à la maison, vélo &amp; course",
     poids:87, cible:77, taille:1.72, age:24,
-    imc:"29,4", mb:"1 830", dej:2750, obj:"2 250 – 2 350",
-    prot:"150 – 170 g", vitesse:"0,5 – 0,7 kg / semaine", duree:"environ 5 mois",
+    imc:"29,4", mb:"1 830", dej:2780, obj:"1 900 – 2 050",
+    prot:"150 – 170 g", vitesse:"0,65 – 0,80 kg / semaine", duree:"3 à 4 mois",
+    obj2:"Moyenne de la semaine visée : ≈ 1 950 kcal. Plancher absolu : 1 800 kcal."
   },
   clarisse: {
     nom:"Clarisse", emoji:"💪", cls:"cla",
-    sub:"25 ans · 1 m 53 · 8 h–18 h · cheville en rééducation",
+    sub:"25 ans · 1 m 53 · 8 h–18 h · cheville en rééducation · haltères à la maison",
     poids:61, cible:51, taille:1.53, age:25,
-    imc:"26,1", mb:"1 280", dej:1700, obj:"1 400 – 1 500",
-    prot:"95 – 110 g", vitesse:"0,25 – 0,35 kg / semaine", duree:"7 à 9 mois",
+    imc:"26,1", mb:"1 280", dej:1700, obj:"1 300 – 1 400",
+    prot:"105 – 120 g", vitesse:"0,30 – 0,45 kg / semaine", duree:"5 à 6 mois",
+    obj2:"Puis 1 400 – 1 500 kcal dès que la marche quotidienne revient. Plancher absolu : 1 300 kcal."
   }
 };
 
@@ -266,77 +268,85 @@ const JOURS = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"
 /* --- Repas : quantités par personne ------------------------------------- */
 const REPAS = {
   lundi:{
-    pdj:{n:"Bol skyr, granola, banane", leo:"300 g skyr 0 % + 50 g granola + 1 banane + 1 c. à c. de miel", cla:"200 g skyr 0 % + 30 g granola + 1 banane", kl:"≈ 520 kcal", kc:"≈ 355 kcal"},
-    dej:{n:"Salade de pâtes au thon", leo:"100 g de pâtes (crues) + 1 boîte de thon (140 g) + 100 g de maïs + tomates cerises + 1 c. à s. d'huile d'olive", cla:"60 g de pâtes (crues) + ½ boîte de thon + 80 g de maïs + tomates cerises + 1 c. à c. d'huile", kl:"≈ 670 kcal", kc:"≈ 400 kcal"},
-    col:{n:"Collation", leo:"1 banane + 30 g d'amandes", cla:"1 pomme + 15 g d'amandes", kl:"≈ 285 kcal", kc:"≈ 175 kcal"},
-    din:{n:"Pâtes bolognaise maison", leo:"100 g de pâtes (crues) + 150 g de bœuf haché 5 % + 150 g de pulpe de tomate + 10 g de parmesan", cla:"70 g de pâtes (crues) + 100 g de bœuf haché 5 % + 150 g de pulpe de tomate + 10 g de parmesan", kl:"≈ 670 kcal", kc:"≈ 470 kcal"}
+    totL:"≈ 1 960 kcal", totC:"≈ 1 320 kcal",
+    pdj:{n:"Bol skyr, granola, banane", leo:"350 g de skyr 0 % + 40 g de granola + 1 banane", cla:"200 g de skyr 0 % + 20 g de granola + 1 banane", kl:"≈ 495 kcal", kc:"≈ 315 kcal"},
+    dej:{n:"Salade de pâtes au thon", leo:"80 g de pâtes (crues) + 1 boîte de thon (140 g) + 80 g de maïs + tomates cerises + 1 c. à s. d'huile", cla:"50 g de pâtes (crues) + 1 boîte de thon (140 g) + 50 g de maïs + tomates cerises + 1 c. à c. d'huile", kl:"≈ 590 kcal", kc:"≈ 415 kcal"},
+    col:{n:"Collation", leo:"150 g de skyr + 1 pomme + 20 g d'amandes", cla:"150 g de skyr + 1 pomme", kl:"≈ 290 kcal", kc:"≈ 170 kcal"},
+    din:{n:"Pâtes bolognaise maison", leo:"80 g de pâtes (crues) + 150 g de bœuf haché 5 % + 150 g de pulpe de tomate + 10 g de parmesan", cla:"50 g de pâtes (crues) + 120 g de bœuf haché 5 % + 150 g de pulpe de tomate + 5 g de parmesan", kl:"≈ 585 kcal", kc:"≈ 420 kcal", tip:"Faire le double de sauce : c'est le déjeuner de mardi."}
   },
   mardi:{
-    pdj:{n:"Tartines et œufs", leo:"3 œufs + 80 g de pain complet + 10 g de beurre", cla:"2 œufs + 40 g de pain complet + 5 g de beurre + 1 kiwi", kl:"≈ 530 kcal", kc:"≈ 355 kcal"},
-    dej:{n:"Restes de bolognaise + salade", leo:"La part gardée de la veille + 1 grande salade verte vinaigrette légère", cla:"La part gardée de la veille + 1 grande salade verte vinaigrette légère", kl:"≈ 650 kcal", kc:"≈ 420 kcal"},
-    col:{n:"Collation", leo:"1 yaourt nature + 1 pomme", cla:"1 yaourt nature + 1 clémentine", kl:"≈ 170 kcal", kc:"≈ 120 kcal"},
-    din:{n:"Poulet rôti, riz, haricots verts", leo:"180 g de filet de poulet + 80 g de riz (cru) + 200 g de haricots verts + 1 c. à s. d'huile", cla:"130 g de filet de poulet + 50 g de riz (cru) + 200 g de haricots verts + 1 c. à c. d'huile", kl:"≈ 700 kcal", kc:"≈ 480 kcal", tip:"Cuire 250 g de poulet et 130 g de riz en plus : c'est le déjeuner de mercredi."}
+    totL:"≈ 1 970 kcal", totC:"≈ 1 320 kcal",
+    pdj:{n:"Tartines et œufs", leo:"3 œufs + 80 g de pain complet + 5 g de beurre", cla:"2 œufs + 40 g de pain complet + 1 kiwi", kl:"≈ 450 kcal", kc:"≈ 285 kcal"},
+    dej:{n:"Restes de bolognaise + salade", leo:"La part gardée de la veille + 1 grande salade verte, 1 c. à c. d'huile", cla:"La part gardée de la veille + 1 grande salade verte, 1 c. à c. d'huile", kl:"≈ 585 kcal", kc:"≈ 420 kcal"},
+    col:{n:"Collation", leo:"1 banane + 30 g d'amandes + 1 yaourt nature", cla:"1 yaourt nature + 1 clémentine + 15 g d'amandes", kl:"≈ 345 kcal", kc:"≈ 195 kcal"},
+    din:{n:"Poulet rôti, riz, haricots verts", leo:"180 g de filet de poulet + 70 g de riz (cru) + 200 g de haricots verts + 1 c. à s. d'huile", cla:"140 g de filet de poulet + 45 g de riz (cru) + 200 g de haricots verts + 1 c. à c. d'huile", kl:"≈ 590 kcal", kc:"≈ 420 kcal", tip:"Cuire une deuxième fois la même quantité : c'est le déjeuner de mercredi."}
   },
   mercredi:{
-    pdj:{n:"Porridge", leo:"80 g de flocons d'avoine + 250 ml de lait ½ écrémé + 1 banane + 15 g de beurre de cacahuète", cla:"50 g de flocons d'avoine + 200 ml de lait ½ écrémé + 100 g de fruits rouges surgelés", kl:"≈ 600 kcal", kc:"≈ 330 kcal"},
-    dej:{n:"Boîte poulet-riz de la veille", leo:"Les restes + 150 g de crudités (carotte, concombre)", cla:"Les restes + 150 g de crudités (carotte, concombre)", kl:"≈ 620 kcal", kc:"≈ 430 kcal"},
-    col:{n:"Collation", leo:"150 g de fromage blanc + 2 carrés de chocolat noir", cla:"100 g de fromage blanc + 2 carrés de chocolat noir", kl:"≈ 220 kcal", kc:"≈ 180 kcal"},
-    din:{n:"Tacos maison bœuf-cheddar", leo:"3 galettes de blé + 150 g de bœuf haché 5 % + 20 g de cheddar râpé + 1 c. à s. de crème 15 % + salade, tomate, oignon", cla:"2 galettes de blé + 100 g de bœuf haché 5 % + 15 g de cheddar râpé + 1 c. à c. de crème 15 % + salade, tomate, oignon", kl:"≈ 760 kcal", kc:"≈ 520 kcal"}
+    totL:"≈ 1 920 kcal", totC:"≈ 1 330 kcal",
+    pdj:{n:"Porridge", leo:"70 g de flocons d'avoine + 250 ml de lait ½ écrémé + 1 banane", cla:"45 g de flocons d'avoine + 200 ml de lait ½ écrémé + 100 g de fruits rouges surgelés", kl:"≈ 480 kcal", kc:"≈ 305 kcal"},
+    dej:{n:"Boîte poulet-riz de la veille", leo:"Les restes + 150 g de crudités (carotte, concombre)", cla:"Les restes + 150 g de crudités (carotte, concombre)", kl:"≈ 590 kcal", kc:"≈ 420 kcal"},
+    col:{n:"Collation", leo:"200 g de fromage blanc 3 % + 2 carrés de chocolat noir", cla:"150 g de fromage blanc 3 % + 2 carrés de chocolat noir", kl:"≈ 260 kcal", kc:"≈ 225 kcal"},
+    din:{n:"Tacos maison bœuf-cheddar", leo:"2 galettes de blé + 150 g de bœuf haché 5 % + 20 g de cheddar râpé + 1 c. à s. de crème 15 % + salade, tomate, oignon", cla:"1 galette de blé + 110 g de bœuf haché 5 % + 15 g de cheddar râpé + 1 c. à c. de crème 15 % + salade, tomate, oignon", kl:"≈ 590 kcal", kc:"≈ 380 kcal"}
   },
   jeudi:{
-    pdj:{n:"Bol skyr, granola, fruit", leo:"300 g skyr 0 % + 50 g granola + 100 g de fruits rouges", cla:"200 g skyr 0 % + 30 g granola + 100 g de fruits rouges", kl:"≈ 480 kcal", kc:"≈ 320 kcal"},
-    dej:{n:"Salade lentilles, œuf, féta", leo:"1 boîte de lentilles (250 g égoutté) + 2 œufs durs + 40 g de féta + tomates + 1 c. à s. d'huile", cla:"150 g de lentilles + 2 œufs durs + 30 g de féta + tomates + 1 c. à c. d'huile", kl:"≈ 700 kcal", kc:"≈ 470 kcal"},
-    col:{n:"Collation", leo:"1 compote sans sucres ajoutés + 20 g d'amandes", cla:"1 compote sans sucres ajoutés", kl:"≈ 190 kcal", kc:"≈ 65 kcal"},
-    din:{n:"Saumon, pommes de terre au four, brocoli", leo:"1 pavé de saumon (150 g) + 300 g de pommes de terre + 200 g de brocoli + 1 c. à s. d'huile", cla:"1 pavé de saumon (130 g) + 200 g de pommes de terre + 200 g de brocoli + 1 c. à c. d'huile", kl:"≈ 720 kcal", kc:"≈ 520 kcal"}
+    totL:"≈ 1 915 kcal", totC:"≈ 1 350 kcal",
+    pdj:{n:"Bol skyr, granola, fruits rouges", leo:"350 g de skyr 0 % + 40 g de granola + 100 g de fruits rouges", cla:"200 g de skyr 0 % + 20 g de granola + 100 g de fruits rouges", kl:"≈ 435 kcal", kc:"≈ 255 kcal"},
+    dej:{n:"Salade lentilles, œufs, féta", leo:"250 g de lentilles cuites + 2 œufs durs + 30 g de féta + tomates + 1 c. à c. d'huile", cla:"150 g de lentilles cuites + 2 œufs durs + 20 g de féta + tomates + 1 c. à c. d'huile", kl:"≈ 580 kcal", kc:"≈ 440 kcal"},
+    col:{n:"Collation", leo:"1 compote sans sucres ajoutés + 150 g de skyr + 25 g d'amandes", cla:"1 compote sans sucres ajoutés + 150 g de skyr + 1 clémentine", kl:"≈ 295 kcal", kc:"≈ 190 kcal"},
+    din:{n:"Saumon, pommes de terre au four, brocoli", leo:"1 pavé de saumon (150 g) + 250 g de pommes de terre + 200 g de brocoli + 1 c. à c. d'huile", cla:"1 pavé de saumon (120 g) + 150 g de pommes de terre + 200 g de brocoli + 1 c. à c. d'huile", kl:"≈ 605 kcal", kc:"≈ 465 kcal"}
   },
   vendredi:{
-    pdj:{n:"Tartines et œufs", leo:"3 œufs + 80 g de pain complet + 10 g de beurre", cla:"2 œufs + 40 g de pain complet + 1 kiwi", kl:"≈ 530 kcal", kc:"≈ 330 kcal"},
-    dej:{n:"Sandwich poulet-crudités", leo:"100 g de pain complet + 120 g de poulet + salade, tomate, moutarde + 1 yaourt", cla:"80 g de pain complet + 90 g de poulet + salade, tomate, moutarde + 1 yaourt", kl:"≈ 540 kcal", kc:"≈ 420 kcal", tip:"Journée normale avant le repas plaisir du soir : on ne saute rien, on ne « garde pas de place »."},
-    col:{n:"Collation légère", leo:"1 fruit", cla:"1 fruit", kl:"≈ 90 kcal", kc:"≈ 80 kcal"},
-    din:{n:"🍕 Soir plaisir — pizza", leo:"1 pizza moyenne (ou ¾ d'une grande) + salade verte", cla:"½ pizza moyenne + 1 grosse salade verte assaisonnée", kl:"≈ 900 kcal", kc:"≈ 600 kcal", tip:"Prévu, assumé, compté. Aucun rattrapage le lendemain."}
+    totL:"≈ 1 870 kcal", totC:"≈ 1 280 kcal",
+    pdj:{n:"Tartines et œufs", leo:"3 œufs + 60 g de pain complet + 5 g de beurre", cla:"2 œufs + 30 g de pain complet + 1 kiwi", kl:"≈ 400 kcal", kc:"≈ 260 kcal"},
+    dej:{n:"Sandwich poulet-crudités", leo:"80 g de pain complet + 150 g de poulet (cru) + salade, tomate, moutarde + 1 yaourt", cla:"60 g de pain complet + 100 g de poulet (cru) + salade, tomate, moutarde + 1 yaourt", kl:"≈ 480 kcal", kc:"≈ 380 kcal", tip:"Journée normale avant le repas plaisir du soir : on ne saute rien, on ne « garde pas de place »."},
+    col:{n:"Collation légère", leo:"1 fruit", cla:"1 fruit + 100 g de fromage blanc", kl:"≈ 90 kcal", kc:"≈ 155 kcal"},
+    din:{n:"🍕 Soir plaisir — pizza", leo:"⅔ d'une grande pizza + grande salade verte", cla:"⅓ d'une grande pizza + grande salade verte assaisonnée", kl:"≈ 900 kcal", kc:"≈ 485 kcal", tip:"On partage une grande plutôt que d'en prendre deux. Prévu, assumé, compté. Aucun rattrapage le lendemain."}
   },
   samedi:{
-    pdj:{n:"Brunch tardif", leo:"3 œufs brouillés + 80 g de pain + 1 fruit + café", cla:"2 œufs brouillés + 40 g de pain + 1 fruit + café", kl:"≈ 560 kcal", kc:"≈ 380 kcal"},
-    dej:{n:"Léger (le brunch compte)", leo:"1 bol de soupe + 1 yaourt + 1 fruit", cla:"1 bol de soupe + 1 yaourt", kl:"≈ 300 kcal", kc:"≈ 210 kcal"},
-    col:{n:"Apéro (si sortie)", leo:"2 verres maximum + une petite assiette, pas le paquet entier", cla:"1 à 2 verres + une petite assiette", kl:"≈ 350 kcal", kc:"≈ 250 kcal"},
-    din:{n:"Steak et frites maison au four", leo:"1 steak (180 g) + 300 g de pommes de terre en frites + 1 c. à s. d'huile + salade", cla:"1 steak (130 g) + 200 g de pommes de terre en frites + 1 c. à c. d'huile + salade", kl:"≈ 780 kcal", kc:"≈ 560 kcal"}
+    totL:"≈ 1 805 kcal (1 985 avec l'apéro)", totC:"≈ 1 310 kcal (1 390 avec l'apéro)",
+    pdj:{n:"Brunch tardif", leo:"4 œufs brouillés + 80 g de pain complet + 10 g de beurre + 1 fruit + café", cla:"3 œufs brouillés + 60 g de pain complet + 1 fruit + café", kl:"≈ 645 kcal", kc:"≈ 440 kcal"},
+    dej:{n:"Léger (le brunch compte)", leo:"1 bol de soupe + 1 yaourt + 1 fruit", cla:"1 bol de soupe + 1 yaourt + 1 fruit", kl:"≈ 250 kcal", kc:"≈ 240 kcal"},
+    col:{n:"Collation — ou apéro si sortie", leo:"150 g de skyr + 1 fruit. Si sortie : 2 verres maximum + une petite assiette (≈ 350 kcal)", cla:"150 g de skyr + 1 fruit. Si sortie : 1 à 2 verres + une petite assiette (≈ 250 kcal)", kl:"≈ 170 kcal", kc:"≈ 170 kcal"},
+    din:{n:"Steak, frites maison au four, glace", leo:"1 steak 5 % (180 g) + 300 g de pommes de terre en frites + 1 c. à s. d'huile + salade + 2 boules de glace", cla:"1 steak 5 % (130 g) + 180 g de pommes de terre en frites + 1 c. à c. d'huile + salade + 1 boule de glace", kl:"≈ 740 kcal", kc:"≈ 460 kcal", tip:"Le dessert est dans le planning. Il n'a pas à être négocié."}
   },
   dimanche:{
-    pdj:{n:"Porridge ou pancakes", leo:"80 g de flocons d'avoine + 250 ml de lait + 1 banane", cla:"50 g de flocons d'avoine + 200 ml de lait + 1 banane", kl:"≈ 500 kcal", kc:"≈ 340 kcal"},
-    dej:{n:"Repas famille / rôti-légumes", leo:"Portion normale, on se sert une fois, on prend le temps", cla:"Portion normale, on se sert une fois, on prend le temps", kl:"≈ 750 kcal", kc:"≈ 550 kcal"},
-    col:{n:"Collation", leo:"150 g de fromage blanc + 1 fruit", cla:"100 g de fromage blanc + 1 fruit", kl:"≈ 200 kcal", kc:"≈ 150 kcal"},
-    din:{n:"Dahl de lentilles corail + riz", leo:"110 g de lentilles corail (crues) + 80 g de riz (cru) + 100 ml de lait de coco pour deux + épices", cla:"90 g de lentilles corail (crues) + 50 g de riz (cru) + 100 ml de lait de coco pour deux + épices", kl:"≈ 640 kcal", kc:"≈ 500 kcal", tip:"Dimanche = préparation : cuire le riz, laver les légumes, sortir les boîtes de la semaine."}
+    totL:"≈ 1 935 kcal", totC:"≈ 1 325 kcal",
+    pdj:{n:"Porridge", leo:"70 g de flocons d'avoine + 250 ml de lait ½ écrémé + 1 banane", cla:"45 g de flocons d'avoine + 200 ml de lait ½ écrémé + 1 banane", kl:"≈ 480 kcal", kc:"≈ 365 kcal"},
+    dej:{n:"Repas famille / rôti-légumes", leo:"Portion normale, on se sert une fois, on prend le temps", cla:"Portion normale, on se sert une fois, on prend le temps", kl:"≈ 700 kcal", kc:"≈ 500 kcal"},
+    col:{n:"Collation", leo:"150 g de fromage blanc 3 % + 1 fruit", cla:"1 fruit", kl:"≈ 200 kcal", kc:"≈ 80 kcal"},
+    din:{n:"Dahl de lentilles corail + riz", leo:"80 g de lentilles corail (crues) + 40 g de riz (cru) + 50 ml de lait de coco + épices, oignon, tomate", cla:"50 g de lentilles corail (crues) + 25 g de riz (cru) + 40 ml de lait de coco + épices, oignon, tomate", kl:"≈ 555 kcal", kc:"≈ 380 kcal", tip:"Dimanche = préparation : cuire le riz, laver les légumes, sortir les boîtes de la semaine."}
   }
 };
 
 /* --- Séances de Léo ------------------------------------------------------ */
 const SEANCES_LEO = {
   fullA:{
-    titre:"Renforcement A — pousser / tirer", duree:"45–50 min", intensite:"RPE 7–8",
-    echauf:"5–8 min de vélo ou rameur très doux + rotations d'épaules et de hanches.",
+    titre:"Renforcement A — haut du corps (haltères + poids du corps)", duree:"40–45 min", intensite:"RPE 7–8",
+    echauf:"5 min : 30 jumping jacks, rotations d'épaules, 10 pompes lentes à vide.",
     exos:[
-      ["Développé couché haltères (ou pompes lestées)","4 × 8–10","90 s","Descente contrôlée 2 s, pas de rebond sur la poitrine."],
-      ["Rowing haltère 1 bras","4 × 10 par bras","90 s","Dos plat, on tire vers la hanche, pas vers l'épaule."],
-      ["Développé militaire haltères assis","3 × 10–12","75 s","Abdos serrés, on ne cambre pas le bas du dos."],
-      ["Tirage vertical ou tractions assistées","3 × 8–10","90 s","Épaules basses avant de tirer."],
+      ["Pompes (pieds surélevés si trop faciles)","4 × 8–12","90 s","On garde toujours 1 à 2 répétitions en réserve. Descente 2 s."],
+      ["Rowing haltères penché, 2 bras","4 × 10–12","90 s","Dos plat, buste à 45°, on tire vers les hanches."],
+      ["Développé haltères au sol (floor press)","3 × 10–12","90 s","Les coudes touchent le sol, pause d'une seconde en bas."],
+      ["Développé militaire haltères debout","3 × 10–12","75 s","Abdos serrés, on ne cambre pas le bas du dos."],
+      ["Rowing haltère 1 bras, en appui","3 × 12 par bras","60 s","Le côté faible donne le nombre de répétitions."],
       ["Curl biceps + extension triceps (superset)","3 × 12 chaque","60 s","Fin de séance, sans forcer."],
       ["Gainage planche","3 × 40 s","45 s","Fessiers serrés, bassin en rétroversion."]
     ],
-    prog:"Semaine 1 → 3 : on monte en répétitions jusqu'au haut de la fourchette. Semaine 4 : +2,5 kg et on redescend en bas de la fourchette."
+    prog:"Avec des haltères fixes, la charge n'est pas le seul levier. Dans l'ordre : +1 répétition par semaine → descente ralentie à 3 s → pause d'une seconde en position basse → version unilatérale → récupération raccourcie de 15 s. Quand on atteint le haut de la fourchette partout, on monte d'un cran de charge et on repart en bas."
   },
   fullB:{
-    titre:"Renforcement B — jambes / tronc", duree:"45–50 min", intensite:"RPE 7–8",
-    echauf:"5 min de vélo + 10 squats à vide + 10 fentes lentes.",
+    titre:"Renforcement B — bas du corps et tronc (haltères + poids du corps)", duree:"40–45 min", intensite:"RPE 7–8",
+    echauf:"5 min : 15 squats à vide, 10 fentes lentes, 10 ponts fessiers.",
     exos:[
-      ["Squat (barre ou goblet haltère)","4 × 8–10","2 min","Genoux dans l'axe des pieds, on descend jusqu'à la cuisse parallèle si la mobilité le permet."],
-      ["Soulevé de terre roumain","3 × 10","90 s","Dos gainé, barre proche des jambes, on sent l'arrière de la cuisse."],
-      ["Fentes marchées","3 × 10 par jambe","90 s","Buste droit, pas de charge si l'équilibre est précaire."],
-      ["Hip thrust ou pont fessier lesté","3 × 12","90 s","Une pause d'une seconde en haut."],
-      ["Mollets debout","3 × 15","60 s","Amplitude complète, descente lente."],
-      ["Gainage latéral","3 × 30 s par côté","45 s",""],
-      ["Relevés de jambes suspendu ou au sol","3 × 12","60 s",""]
+      ["Goblet squat (1 haltère contre la poitrine)","4 × 12–15","90 s","Genoux dans l'axe des pieds, buste droit, on descend franchement."],
+      ["Fentes arrière avec haltères","3 × 10 par jambe","90 s","Buste droit. Sans charge si l'équilibre n'est pas net."],
+      ["Soulevé de terre roumain haltères","3 × 12","90 s","Dos gainé, haltères le long des jambes, on sent l'arrière de la cuisse."],
+      ["Montées sur chaise ou marche, avec haltères","3 × 12 par jambe","75 s","On pousse dans le talon, on ne prend pas d'élan avec l'autre pied."],
+      ["Pont fessier lesté (haltère sur les hanches)","3 × 15","60 s","Une pause d'une seconde en haut."],
+      ["Mollets debout avec haltères","3 × 20","45 s","Amplitude complète, descente lente."],
+      ["Gainage latéral + relevés de jambes au sol","3 × 30 s par côté + 3 × 15","45 s",""]
     ],
-    prog:"Même logique : répétitions d'abord, charge ensuite. Une semaine plus légère (−30 % de volume) toutes les 6 semaines."
+    prog:"Mêmes leviers que la séance A. Les jambes s'habituent vite : quand 4 × 15 en goblet squat passent facilement, on passe aux squats bulgares (pied arrière sur une chaise) plutôt que d'attendre des haltères plus lourds."
   },
   course:{
     titre:"Course — fractionné doux", duree:"35–40 min", intensite:"RPE 6–8 sur les fractions",
@@ -370,10 +380,11 @@ const SEANCES_LEO = {
     titre:"Full body express (semaine chargée)", duree:"25 min", intensite:"RPE 7",
     echauf:"3 min : 20 jumping jacks, 10 squats à vide, rotations d'épaules.",
     exos:[
-      ["Goblet squat","3 × 12","60 s",""],
+      ["Goblet squat","3 × 15","60 s",""],
       ["Pompes","3 × maximum − 2 répétitions","60 s","On garde toujours 2 répétitions en réserve."],
-      ["Rowing haltères","3 × 12","60 s",""],
-      ["Développé épaules","3 × 12","60 s",""],
+      ["Rowing haltères penché","3 × 12","60 s",""],
+      ["Développé épaules haltères","3 × 12","60 s",""],
+      ["Soulevé de terre roumain haltères","3 × 12","60 s",""],
       ["Gainage","3 × 30 s","30 s",""]
     ],
     prog:"C'est le plancher minimum. Deux de ces séances dans une semaine = semaine réussie."
@@ -387,13 +398,14 @@ const SEANCES_CLA = {
     echauf:"2 min de rotations d'épaules et de nuque, assise.",
     exos:[
       ["Développé haltères assise","3 × 12","60 s","Dos calé contre le dossier."],
-      ["Rowing élastique assise","3 × 15","60 s","On serre les omoplates 1 s."],
+      ["Rowing haltères assise, buste légèrement penché","3 × 12","60 s","On serre les omoplates 1 s en haut."],
       ["Élévations latérales","3 × 15","45 s","Charge légère, coudes un peu fléchis."],
       ["Curl biceps","3 × 12","45 s",""],
       ["Extension triceps au-dessus de la tête","3 × 12","45 s",""],
-      ["Écartés inversés (oiseau) assise","3 × 15","45 s","Excellent contre les épaules de bureau."]
+      ["Écartés inversés (oiseau) assise","3 × 15","45 s","Excellent contre les épaules de bureau."],
+      ["Pull-over haltère allongée","3 × 12","60 s","Un seul haltère tenu à deux mains, bras presque tendus."]
     ],
-    prog:"Quand 3 × 15 passent facilement, on monte d'un cran de charge (+1 à 2 kg)."
+    prog:"Avec des haltères fixes : d'abord +1 répétition par semaine, puis descente ralentie à 3 s, puis pause d'une seconde. Quand 3 × 15 passent partout facilement, on monte d'un cran de charge et on repart à 12."
   },
   tronc:{
     titre:"Tronc et bas du corps sans impact", duree:"25 min", intensite:"RPE 6", phase:"Phase 2",
@@ -407,21 +419,22 @@ const SEANCES_CLA = {
     ],
     prog:"La mobilité de cheville suit le rythme du kiné, jamais celui de cette page."
   },
-  velo:{
-    titre:"Vélo d'appartement doux", duree:"15–20 min", intensite:"RPE 4–5", phase:"Phase 2 — à valider",
-    echauf:"5 min sans résistance.",
+  marche:{
+    titre:"Marche encadrée + mobilité", duree:"20–30 min", intensite:"RPE 3–4", phase:"Phase 2 — à valider",
+    echauf:"3 min de mobilité de hanche et de cheville, assise.",
     exos:[
-      ["Pédalage régulier","15–20 min","—","Résistance faible, amplitude de cheville confortable. Zéro douleur pendant et le lendemain."],
+      ["Marche sur terrain plat et régulier","Durée exacte fixée par le kiné","—","Chaussures fermées. On s'arrête dès que la boiterie apparaît, pas quand la douleur arrive."],
+      ["Mobilité de cheville — alphabet + flexion/extension","2 × 10","—","Uniquement dans l'amplitude montrée par le kiné."],
       ["Étirements doux mollet et fascia plantaire","2 × 30 s","—","Seulement si le kiné les a prescrits."]
     ],
-    prog:"+3 min par semaine tant qu'il n'y a ni douleur ni gonflement le lendemain.",
-    warn:"Ne commence cette séance qu'après un feu vert explicite du kiné sur le vélo, la résistance et la durée."
+    prog:"C'est le seul volume qui augmente, et uniquement selon la consigne du kiné — typiquement +5 min par semaine tant qu'il n'y a ni douleur ni gonflement le lendemain. C'est aussi la séance qui fera le plus pour la perte de poids une fois la cheville rétablie.",
+    warn:"La durée de marche ne se décide pas ici. Demande au kiné combien de minutes par jour tu peux faire aujourd'hui, et n'invente pas la suite."
   },
   duo:{
     titre:"Séance mixte avec Léo", duree:"30 min", intensite:"RPE 5–6", phase:"Phase 2",
     echauf:"Mobilité générale 5 min à deux.",
     exos:[
-      ["Circuit haut du corps à deux","3 tours : 12 développés, 12 rowings, 30 s de gainage","60 s entre les tours","Léo prend plus lourd, même chrono."],
+      ["Circuit haltères à deux","3 tours : 12 développés, 12 rowings, 30 s de gainage","60 s entre les tours","Mêmes haltères, Léo en prend deux, même chrono."],
       ["Marche encadrée","Durée fixée par le kiné (souvent 15–20 min à ce stade)","—","Terrain plat et régulier, chaussures fermées, on s'arrête avant la boiterie."],
       ["Étirements et respiration","5 min","—","Le moment le plus utile de la semaine à deux."]
     ],
@@ -453,9 +466,9 @@ const SEM_CLA_A = {
   Mardi:{sport:null, tag:"Repos — soirée stream", h:"—"},
   Mercredi:{sport:"tronc", tag:"Tronc et bas du corps", h:"18 h 45"},
   Jeudi:{sport:null, tag:"Repos — soirée stream", h:"—"},
-  Vendredi:{sport:"velo", tag:"Vélo doux (si validé kiné)", h:"18 h 30"},
+  Vendredi:{sport:"marche", tag:"Marche encadrée + mobilité", h:"18 h 30"},
   Samedi:{sport:"duo", tag:"Séance mixte avec Léo", h:"11 h 00"},
-  Dimanche:{sport:null, tag:"Repos — marche courte", h:"après-midi"}
+  Dimanche:{sport:null, tag:"Repos — marche courte à deux", h:"après-midi"}
 };
 const SEM_CLA_B = {
   Lundi:{sport:"haut", tag:"Haut du corps assis (20 min)", h:"18 h 45"},
@@ -464,7 +477,7 @@ const SEM_CLA_B = {
   Jeudi:{sport:null, tag:"Repos — stream", h:"—"},
   Vendredi:{sport:null, tag:"Repos", h:"—"},
   Samedi:{sport:"tronc", tag:"Tronc, version courte", h:"libre"},
-  Dimanche:{sport:null, tag:"Mobilité cheville seulement", h:"libre"}
+  Dimanche:{sport:"marche", tag:"Marche + mobilité cheville", h:"libre"}
 };
 const SOIREES = {
   Lundi:{leo:"Soirée libre à deux", cla:"Séance 25 min puis soirée libre"},
@@ -488,29 +501,29 @@ const ENSEMBLE_SEM = {
 /* --- Liste de courses : 7 jours, 2 personnes ----------------------------- */
 const COURSES = [
   {cat:"Protéines", icon:"🥩", items:[
-    {q:"1 kg", n:"Filets de poulet", h:"2 barquettes de 500 g — mardi soir (310 g), mercredi midi (250 g), vendredi midi (210 g), marge"},
-    {q:"500 g", n:"Bœuf haché 5 % MG", h:"250 g bolognaise du lundi + 250 g tacos du mercredi"},
-    {q:"2 pavés", n:"Saumon frais ou surgelé", h:"1 × 150 g pour Léo, 1 × 130 g pour Clarisse — jeudi soir"},
-    {q:"2 pièces", n:"Steaks hachés 5 % ou bavette", h:"1 × 180 g et 1 × 130 g — samedi soir"},
-    {q:"3 boîtes", n:"Thon au naturel 140 g", h:"Lundi midi + dépannage"},
-    {q:"24", n:"Œufs (2 boîtes de 12)", h:"Environ 21 utilisés sur la semaine, le reste en dépannage"},
-    {q:"1 boîte", n:"Lentilles vertes cuites 400 g", h:"Salade du jeudi midi"},
-    {q:"250 g", n:"Lentilles corail sèches", h:"Dahl du dimanche soir (200 g)"},
+    {q:"900 g", n:"Filets de poulet", h:"Mardi soir 320 g · mercredi midi 320 g (cuits en même temps) · vendredi midi 250 g"},
+    {q:"600 g", n:"Bœuf haché 5 % MG", h:"270 g bolognaise du lundi (faire le double de sauce) + 260 g tacos du mercredi"},
+    {q:"2 pavés", n:"Saumon frais ou surgelé", h:"1 × 150 g pour Léo, 1 × 120 g pour Clarisse — jeudi soir"},
+    {q:"2 pièces", n:"Steaks hachés 5 %", h:"1 × 180 g et 1 × 130 g — samedi soir"},
+    {q:"3 boîtes", n:"Thon au naturel 140 g", h:"Lundi midi : 1 boîte chacun. La 3ᵉ en dépannage"},
+    {q:"24", n:"Œufs (2 boîtes de 12)", h:"23 utilisés : mardi 5, jeudi 4 durs, vendredi 5, samedi 7, 2 en réserve"},
+    {q:"2 boîtes", n:"Lentilles vertes cuites 400 g", h:"400 g égouttés pour la salade du jeudi midi"},
+    {q:"250 g", n:"Lentilles corail sèches", h:"Dahl du dimanche soir (130 g). Le reste tient des mois"},
     {q:"1 paquet", n:"Jambon blanc (4 tranches)", h:"Dépannage midi ou collation protéinée"}
   ]},
   {cat:"Féculents et pains", icon:"🍚", items:[
-    {q:"500 g", n:"Pâtes (complètes de préférence)", h:"330 g utilisés : lundi midi et lundi soir"},
-    {q:"500 g", n:"Riz basmati ou long grain", h:"390 g utilisés : mardi, mercredi, dimanche"},
-    {q:"1,5 kg", n:"Pommes de terre", h:"1 kg utilisé : jeudi soir (500 g) et samedi soir en frites (500 g)"},
-    {q:"1 pain", n:"Pain complet 500 g (ou pain de mie complet)", h:"Environ 440 g : petits-déjeuners et sandwich du vendredi"},
-    {q:"1 paquet", n:"Galettes de blé souples (8 pièces)", h:"Tacos du mercredi soir (5) + wraps de dépannage"},
-    {q:"500 g", n:"Flocons d'avoine", h:"260 g : porridges du mercredi et du dimanche. Tient 2 semaines"},
-    {q:"500 g", n:"Granola peu sucré", h:"160 g cette semaine. Tient environ 3 semaines"}
+    {q:"500 g", n:"Pâtes (complètes de préférence)", h:"260 g utilisés : lundi midi (130 g) et lundi soir (130 g)"},
+    {q:"500 g", n:"Riz basmati ou long grain", h:"295 g utilisés : mardi, mercredi (restes), dimanche"},
+    {q:"1,5 kg", n:"Pommes de terre", h:"880 g utilisés : jeudi soir 400 g, samedi soir en frites 480 g"},
+    {q:"1 pain", n:"Pain complet 500 g (ou pain de mie complet)", h:"470 g : petits-déjeuners, sandwich du vendredi, brunch du samedi"},
+    {q:"1 paquet", n:"Galettes de blé souples (8 pièces)", h:"3 pour les tacos du mercredi, le reste en wraps de dépannage"},
+    {q:"500 g", n:"Flocons d'avoine", h:"230 g : porridges du mercredi et du dimanche. Tient 2 semaines"},
+    {q:"500 g", n:"Granola peu sucré", h:"120 g cette semaine seulement. Tient environ 4 semaines"}
   ]},
   {cat:"Légumes", icon:"🥦", items:[
     {q:"1 kg", n:"Haricots verts surgelés", h:"400 g mardi soir, le reste pour la semaine suivante"},
     {q:"1 pièce", n:"Brocoli frais (≈ 500 g) ou 600 g surgelé", h:"400 g jeudi soir"},
-    {q:"2 briques", n:"Pulpe ou coulis de tomate 400 g", h:"Bolognaise (300 g) + dahl (200 g)"},
+    {q:"2 briques", n:"Pulpe ou coulis de tomate 400 g", h:"Bolognaise (300 g, double dose) + dahl (100 g)"},
     {q:"1 kg", n:"Oignons", h:"3 utilisés : bolognaise, tacos, dahl"},
     {q:"1 tête", n:"Ail", h:""},
     {q:"500 g", n:"Carottes", h:"Bolognaise + crudités du mercredi midi"},
@@ -525,28 +538,26 @@ const COURSES = [
   ]},
   {cat:"Fruits", icon:"🍎", items:[
     {q:"7 pièces", n:"Bananes (≈ 1,2 kg)", h:"Petits-déjeuners et collations"},
-    {q:"1 kg", n:"Pommes (≈ 6)", h:"Collations de Clarisse principalement"},
+    {q:"1 kg", n:"Pommes (≈ 6)", h:"Collations du lundi et dépannage"},
     {q:"4 pièces", n:"Kiwis", h:"Petits-déjeuners de Clarisse"},
     {q:"1 kg", n:"Clémentines ou oranges", h:"Collations, dépannage sucré"},
-    {q:"450 g", n:"Fruits rouges surgelés", h:"Porridge du mercredi et bol du jeudi (300 g)"},
+    {q:"450 g", n:"Fruits rouges surgelés", h:"Porridge du mercredi (100 g) et bol du jeudi (200 g)"},
     {q:"1 pièce", n:"Citron", h:"Saumon du jeudi"}
   ]},
   {cat:"Produits laitiers", icon:"🥛", items:[
-    {q:"1,5 kg", n:"Skyr nature 0 %", h:"1 kg pour les bols du lundi et du jeudi, le reste en collations"},
-    {q:"500 g", n:"Fromage blanc 3 %", h:"Collations du mercredi et du dimanche"},
-    {q:"8 pots", n:"Yaourts nature (2 packs de 4)", h:"Collations et compléments de repas"},
-    {q:"1 L", n:"Lait demi-écrémé", h:"450 ml pour les porridges + cafés"},
-    {q:"100 g", n:"Parmesan râpé", h:"20 g lundi soir, le reste tient longtemps"},
+    {q:"2 kg", n:"Skyr nature 0 %", h:"Le pilier du programme : 2 000 g utilisés (bols du lundi et du jeudi + 5 collations). 60 kcal et 11 g de protéines pour 100 g"},
+    {q:"500 g", n:"Fromage blanc 3 %", h:"Collations du mercredi, du vendredi et du dimanche"},
+    {q:"8 pots", n:"Yaourts nature (2 packs de 4)", h:"5 utilisés, le reste en dépannage"},
+    {q:"1,5 L", n:"Lait demi-écrémé", h:"900 ml pour les porridges + cafés"},
+    {q:"100 g", n:"Parmesan râpé", h:"15 g lundi soir, le reste tient longtemps"},
     {q:"200 g", n:"Cheddar ou emmental râpé", h:"35 g mercredi soir, le reste pour gratins et dépannages"},
-    {q:"200 g", n:"Féta", h:"70 g jeudi midi"},
+    {q:"150 g", n:"Féta", h:"50 g jeudi midi"},
     {q:"20 cl", n:"Crème fraîche légère 15 %", h:"Tacos, sauces"},
     {q:"250 g", n:"Beurre", h:"Environ 30 g cette semaine — tient plusieurs semaines"}
   ]},
   {cat:"Matières grasses et épicerie", icon:"🫒", items:[
-    {q:"1 bouteille", n:"Huile d'olive", h:"Environ 6 c. à s. sur la semaine. Repère : 1 c. à s. = 90 kcal"},
-    {q:"350 g", n:"Beurre de cacahuète sans sucre ajouté", h:"15 g mercredi. Tient un mois"},
-    {q:"1 pot", n:"Miel", h:""},
-    {q:"200 ml", n:"Lait de coco", h:"Dahl du dimanche"},
+    {q:"1 bouteille", n:"Huile d'olive", h:"Environ 5 c. à s. sur la semaine. Repère : 1 c. à s. = 90 kcal, 1 c. à c. = 45 kcal"},
+    {q:"200 ml", n:"Lait de coco", h:"90 ml pour le dahl du dimanche"},
     {q:"1 lot", n:"Épices : paprika, cumin, curry, curcuma, herbes de Provence", h:"Le vrai levier goût sans calories"},
     {q:"1 pot", n:"Moutarde", h:"Sandwich, vinaigrettes"},
     {q:"1 bouteille", n:"Vinaigre balsamique", h:"Vinaigrette légère : 1 c. à c. d'huile + 2 c. à s. de balsamique"},
@@ -554,19 +565,19 @@ const COURSES = [
   ]},
   {cat:"Petits-déjeuners", icon:"🥣", items:[
     {q:"—", n:"Flocons d'avoine, granola, skyr, lait, œufs, pain, bananes", h:"Déjà comptés dans les rayons ci-dessus"},
-    {q:"1 paquet", n:"Café ou thé", h:""}
+    {q:"1 paquet", n:"Café ou thé", h:"Sans sucre ni sirop : c'est le poste le plus facile à alléger"}
   ]},
   {cat:"Collations", icon:"🥜", items:[
-    {q:"200 g", n:"Amandes nature non salées", h:"Portions de 15 g (Clarisse) et 30 g (Léo). Le sachet ne va pas sur la table"},
-    {q:"1 pack de 4", n:"Compotes sans sucres ajoutés", h:"Jeudi + dépannage"},
+    {q:"200 g", n:"Amandes nature non salées", h:"90 g utilisés. Portions de 15 g (Clarisse) et 20–30 g (Léo). Le sachet ne va jamais sur la table"},
+    {q:"1 pack de 4", n:"Compotes sans sucres ajoutés", h:"Jeudi (2) + dépannage"},
     {q:"1 paquet", n:"Galettes de riz ou biscottes complètes", h:"Dépannage 16 h"},
-    {q:"1 tablette", n:"Chocolat noir 70 % (100 g)", h:"2 carrés = 20 g ≈ 110 kcal. Prévu, pas volé"}
+    {q:"1 tablette", n:"Chocolat noir 70 % (100 g)", h:"2 carrés = 20 g ≈ 110 kcal, mercredi. Prévu, pas volé"}
   ]},
   {cat:"Aliments plaisir (planifiés)", icon:"🍕", items:[
-    {q:"1 pizza", n:"Pizza (surgelée qualité, ou commande)", h:"Vendredi soir. Si commande : on partage une grande plutôt que deux moyennes"},
-    {q:"1 paquet", n:"Chips 150 g", h:"Apéro du samedi. On sert dans un bol, on range le paquet"},
-    {q:"250 g", n:"Charcuterie ou fromage d'apéro", h:"Samedi soir uniquement"},
-    {q:"500 ml", n:"Glace", h:"2 à 3 portions dans la semaine, en dessert, pas devant la télé à la cuillère"},
+    {q:"1 grande", n:"Pizza (surgelée de qualité, ou commande)", h:"Vendredi soir, partagée : ⅔ pour Léo, ⅓ pour Clarisse. Une grande à deux, pas deux moyennes"},
+    {q:"1 paquet", n:"Chips 150 g", h:"Apéro du samedi si sortie. On sert dans un bol, on range le paquet"},
+    {q:"200 g", n:"Charcuterie ou fromage d'apéro", h:"Samedi soir uniquement"},
+    {q:"500 ml", n:"Glace", h:"Le dessert du samedi : 2 boules pour Léo, 1 pour Clarisse. Servi dans un bol, pas mangé au pot"},
     {q:"—", n:"Boissons de la sortie", h:"Repère : 1 bière = 150 kcal, 1 verre de vin = 120 kcal, 1 cocktail = 250 kcal"}
   ]}
 ];
@@ -581,7 +592,7 @@ const PHASES_CHEVILLE = [
   },
   {
     t:"Phase 2 — reprise progressive", etat:"en cours", cls:"warn",
-    ok:["Renforcement du haut du corps, assise","Tronc au sol : pont fessier, dead bug, planche","Abduction de hanche allongée","Mobilité de cheville dans l'amplitude montrée par le kiné","Marche sur terrain plat, durée fixée par le kiné","Vélo d'appartement à résistance faible, si le kiné l'a validé"],
+    ok:["Renforcement du haut du corps avec haltères, assise","Tronc au sol : pont fessier, dead bug, planche","Abduction de hanche allongée","Mobilité de cheville dans l'amplitude montrée par le kiné","Marche sur terrain plat, durée fixée par le kiné","Éventuellement du renforcement debout au poids du corps, si le kiné l'a validé"],
     non:["Course à pied","Sauts, corde à sauter, pliométrie, burpees","Sports de pivot : padel, tennis, foot, danse","Marche en terrain irrégulier, sable, pente raide","Charges lourdes en squat ou fentes tant que le kiné ne l'a pas dit","Rester debout longtemps « pour bouger plus »"],
     med:"C'est là que tu es aujourd'hui. Tout ce qui est marqué « à valider » attend une réponse claire du kiné."
   },
@@ -604,8 +615,8 @@ const ARRET = [
 
 const QUESTIONS_KINE = [
   "Combien de minutes de marche continue puis-je faire par jour, aujourd'hui ?",
-  "Vélo d'appartement : autorisé ? À quelle résistance et pour combien de temps ?",
-  "Puis-je charger la cheville en squat ou en fente, et avec quel poids maximum ?",
+  "De combien de minutes puis-je augmenter la marche chaque semaine ?",
+  "Puis-je charger la cheville en squat ou en fente avec des haltères, et à partir de quel poids ?",
   "Quels exercices de proprioception puis-je faire seule à la maison ?",
   "Dois-je porter une chevillère pendant l'activité physique ?",
   "À quels signes dois-je reconnaître que j'en fais trop ?",
@@ -633,10 +644,10 @@ const PLAISIR = [
 ];
 
 const SEMAINES_PLAISIR = [
-  ["Semaine calme","1 repas plaisir (vendredi soir)","Déficit tenu à 100 %","Perte attendue normale"],
-  ["Semaine normale","2 repas plaisir (vendredi + samedi)","Déficit tenu à ~85 %","Perte attendue normale, c'est le rythme du planning"],
-  ["Week-end de sortie","3 repas plaisir + apéro","Déficit tenu à ~60 %","Perte plus faible cette semaine, pas nulle. On ne change rien"],
-  ["Anniversaire ou vacances","Semaine libre","Objectif = maintien, pas perte","On reprend le rythme au retour, sans compensation"]
+  ["Semaine calme","1 repas plaisir (vendredi soir)","Déficit tenu à ~95 %","Léo −0,75 kg, Clarisse −0,40 kg"],
+  ["Semaine normale","2 repas plaisir (vendredi + samedi)","Déficit tenu à ~90 %","Léo −0,70 kg, Clarisse −0,35 kg. C'est le rythme du planning"],
+  ["Week-end de sortie","3 repas plaisir + apéro","Déficit tenu à ~70 %","Léo −0,50 kg, Clarisse −0,25 kg. Plus lent, pas nul. On ne change rien"],
+  ["Anniversaire ou vacances","Semaine libre","Objectif = maintien, pas perte","Zéro perte, zéro reprise. On repart au retour, sans compensation"]
 ];
 
 const SUIVI = [
@@ -645,23 +656,26 @@ const SUIVI = [
   {t:"Les photos", d:"Une fois par mois, même lumière, même tenue, de face et de profil. C'est la mesure qui vous convaincra quand les chiffres douteront."},
   {t:"Lire les variations", d:"Le poids peut bouger de 1 à 2 kg en 24 h à cause de l'eau, du sel, des glucides, de la digestion, d'une grosse séance ou du cycle menstruel. <b>On compare des moyennes de semaine à des moyennes de semaine</b>, jamais deux jours entre eux."},
   {t:"Le cycle de Clarisse", d:"Une rétention d'eau de 0,5 à 2 kg dans les jours qui précèdent les règles est normale et disparaît seule. On ne modifie rien, on ne conclut rien pendant cette période."},
-  {t:"En cas de stagnation", d:"Si la moyenne hebdomadaire ne bouge pas pendant <b>3 semaines consécutives</b> : on retire 100 à 150 kcal par jour, ou on ajoute de l'activité, jamais les deux en même temps. On ne descend jamais sous 1 300 kcal pour Clarisse, ni sous 1 900 kcal pour Léo."},
-  {t:"Perd-on du gras ou du muscle ?", d:"Bon signe : les charges en salle montent ou se maintiennent, les vêtements se desserrent, l'énergie tient. Mauvais signe : perte rapide (plus de 1 % du poids par semaine), performances qui s'effondrent, froid permanent, sommeil dégradé."}
+  {t:"En cas de stagnation", d:"Si la moyenne hebdomadaire ne bouge pas pendant <b>3 semaines consécutives</b> : on retire 100 kcal par jour, ou on ajoute de l'activité, jamais les deux en même temps. <b>Planchers absolus : 1 800 kcal pour Léo, 1 300 kcal pour Clarisse.</b> En dessous, on ne perd pas mieux — on perd du muscle, on dort mal et on craque."},
+  {t:"Perd-on du gras ou du muscle ?", d:"Bon signe : les répétitions montent d'une semaine à l'autre, les vêtements se desserrent, l'énergie tient. Mauvais signe : perte de plus de 1 % du poids par semaine (soit 0,9 kg pour Léo, 0,6 kg pour Clarisse), performances qui s'effondrent, froid permanent, sommeil dégradé, humeur en berne. Le déficit choisi est déjà marqué : ces signaux ne sont pas théoriques, il faut vraiment les surveiller."}
 ];
 
 const ETAPES_MOIS = [
-  {m:"Mois 1", t:"Installer, pas optimiser", d:"On met en place les 3 repas, les séances et la pesée hebdomadaire. Objectif : ne rien rater deux fois de suite. Perte attendue : 2 à 3 kg pour Léo, 1 à 1,5 kg pour Clarisse (dont un peu d'eau la première semaine)."},
-  {m:"Mois 2–3", t:"Automatiser", d:"Les portions se font à l'œil, les courses prennent 20 minutes. Léo monte en charge sur le renforcement. Clarisse suit la progression du kiné et allonge la marche. Perte cumulée : 5 à 7 kg / 3 à 4 kg."},
-  {m:"Mois 4–5", t:"Le premier palier", d:"Le corps s'allège, la dépense baisse : c'est le moment où la balance ralentit. C'est normal, pas un échec. Ajustement de 100 kcal si nécessaire. Léo approche des 77 kg."},
-  {m:"Mois 6–8", t:"Clarisse termine, cheville rétablie", d:"Avec la reprise de la marche, du vélo puis éventuellement de la course, la dépense remonte : Clarisse peut manger un peu plus tout en continuant à perdre. Objectif 51 kg atteignable dans cette fenêtre."},
-  {m:"Ensuite", t:"Maintien", d:"On remonte de 200 à 300 kcal par jour sur 3 à 4 semaines, on garde les séances, la pesée hebdomadaire et les repas plaisir planifiés. C'est la phase qui décide si les 10 kg reviennent ou non."}
+  {m:"Semaines 1–2", t:"Installer, pas optimiser", d:"On met en place les 3 repas, les séances et la pesée hebdomadaire. Objectif : ne rien rater deux fois de suite. Perte attendue : <b>2 à 3 kg pour Léo</b> (dont 1 kg d'eau la première semaine), <b>0,8 à 1,2 kg pour Clarisse</b>. Ne pas conclure quoi que ce soit avant la 3ᵉ semaine."},
+  {m:"Semaines 3–6", t:"Rythme de croisière", d:"Les portions se font à l'œil, les courses prennent 20 minutes. Léo monte en répétitions sur les haltères. Clarisse allonge la marche selon le kiné — c'est <b>le</b> levier de son mois. Cumul : <b>Léo 4,5 à 5,5 kg</b>, <b>Clarisse 2 à 2,5 kg</b>."},
+  {m:"Semaines 7–12", t:"Le premier palier", d:"Le corps s'allège, la dépense baisse : la balance ralentit. C'est mécanique, pas un échec. Si la moyenne hebdo ne bouge plus pendant 3 semaines, on retire 100 kcal — pas 400. Cumul : <b>Léo 8 à 9,5 kg</b>, <b>Clarisse 4,5 à 6 kg</b> (si la marche quotidienne est en place)."},
+  {m:"Semaines 13–17", t:"Léo termine", d:"Léo atteint les 77 kg entre la 13ᵉ et la 17ᵉ semaine, soit <b>3 à 4 mois</b>. Il bascule alors en maintien pendant que Clarisse continue : ses repas restent communs, ses portions remontent. C'est même une bonne chose — un partenaire en maintien à table, ça normalise."},
+  {m:"Mois 4–6", t:"Clarisse termine", d:"Avec la marche revenue puis, si le kiné l'autorise, le vélo et les impacts, sa dépense remonte de 200 à 300 kcal par jour : elle mange <b>plus</b> tout en continuant à perdre. Objectif 51 kg entre la 22ᵉ et la 26ᵉ semaine. <b>Si la cheville met plus longtemps, ce sera plutôt 6 à 7 mois — et c'est la cheville qui décide, pas le calendrier.</b>"},
+  {m:"Ensuite", t:"Maintien", d:"On remonte de 250 à 350 kcal par jour sur 3 à 4 semaines, on garde les séances, la pesée hebdomadaire et les repas plaisir planifiés. Après un déficit marqué, c'est <b>la</b> phase qui décide si les 10 kg reviennent ou non. Elle mérite autant d'attention que les trois premiers mois."}
 ];
 
 const ERREURS = [
   "Sauter un repas après un excès. C'est ce qui déclenche le cycle restriction → craquage.",
   "Se peser tous les jours et réagir à chaque chiffre.",
   "Supprimer une catégorie d'aliments entière (pain, fromage, sucre) : ça tient trois semaines.",
-  "Vouloir aller vite. Un déficit trop grand fait perdre du muscle et finit toujours par se rattraper.",
+  "Vouloir aller encore plus vite. Le déficit est déjà à la limite haute de ce qui est raisonnable : le creuser davantage ne ferait pas fondre le gras plus vite, ça ferait fondre le muscle.",
+  "Croire qu'un entraînement à la maison « ne compte pas ». Deux séances d'haltères bien menées protègent le muscle exactement comme en salle. Ce qui compte, c'est que la contrainte augmente chaque semaine.",
+  "Ne jamais changer les répétitions. Avec des haltères fixes, rester à 3 × 12 pendant deux mois, c'est ne plus progresser du tout.",
   "Boire les calories sans les compter : jus, sodas, cafés sucrés, alcool.",
   "Oublier l'huile. Trois cuillères à soupe « pour la cuisson », c'est 270 kcal invisibles.",
   "Pour Clarisse : forcer sur la cheville pour « brûler plus ». Une rechute coûte deux mois de programme.",
@@ -685,9 +699,9 @@ const CHECKLIST = [
 
 const ACTIVITES_MAINTENANT = [
   {t:"Marche à deux", d:"Terrain plat, durée fixée par le kiné. Léo ralentit son allure : ce n'est pas sa séance, c'est votre moment."},
-  {t:"Circuit haut du corps ensemble", d:"Même exercice, mêmes séries, charges différentes. Le seul format où vous êtes vraiment à égalité en ce moment."},
+  {t:"Circuit haltères ensemble", d:"Mêmes exercices, mêmes séries, charges différentes — Léo prend deux haltères, Clarisse un. Le seul format où vous êtes vraiment à égalité en ce moment."},
   {t:"Batch cooking du dimanche", d:"45 minutes à deux, musique, et les boîtes de la semaine sont faites. C'est l'habitude qui sauve le plus de semaines."},
-  {t:"Vélo d'appartement côte à côte", d:"Clarisse en résistance faible si le kiné l'autorise, Léo en récupération active. Une série et un épisode."},
+  {t:"Séance de gainage au sol", d:"Planche, dead bug, pont fessier : aucun matériel, aucun impact sur la cheville, et Léo en a besoin autant qu'elle. 10 minutes en fin de journée."},
   {t:"Étirements et mobilité à deux", d:"10 minutes le soir. Aucun impact, et ça rend le lendemain plus facile pour les deux."},
   {t:"Courses à pied… au supermarché", d:"Faire les courses ensemble le samedi, sans liste dans la tête : la liste est sur cette page."},
   {t:"Défi de couple hebdomadaire", d:"Une case chacun : Léo vise ses 8 000 pas quotidiens, Clarisse ses 4 séances. Celui qui rate invite l'autre au restaurant — le repas plaisir est déjà prévu."},
@@ -696,7 +710,7 @@ const ACTIVITES_MAINTENANT = [
 
 const ACTIVITES_APRES = [
   {t:"Randonnée douce", d:"1 h sur terrain régulier, puis on augmente le dénivelé sur plusieurs semaines."},
-  {t:"Vélo en duo", d:"Le sport idéal : Léo peut forcer sur les côtes, Clarisse reste à son rythme, vous roulez ensemble."},
+  {t:"Vélo en duo", d:"Le sport idéal une fois la cheville rétablie : Léo peut forcer sur les côtes, Clarisse reste à son rythme, vous roulez ensemble. Un vélo d'occasion pour Clarisse est probablement le meilleur investissement du programme."},
   {t:"Piscine", d:"Zéro impact, excellent pour la cheville, et facile à faire à deux."},
   {t:"Salle de sport ensemble", d:"Même créneau, programmes différents. Deux fois par semaine suffisent."},
   {t:"Course en alternance", d:"Quand la course est autorisée : Léo fait sa séance pendant que Clarisse fait son protocole marche/course, départ et arrivée communs."},
@@ -784,15 +798,21 @@ function pageAccueil(){
     ["<b>IMC (indicateur seulement)</b>",l.imc+" — surpoids",c.imc+" — léger surpoids"],
     ["<b>Objectif</b>",l.cible+" kg (IMC 26,0)",c.cible+" kg (IMC 21,8)"],
     ["<b>Métabolisme de base</b>","≈ "+l.mb+" kcal","≈ "+c.mb+" kcal"],
-    ["<b>Dépense quotidienne estimée</b>","≈ 2 700 – 2 800 kcal","≈ 1 650 – 1 750 kcal"],
-    ["<b>Apport visé</b>","<b>"+l.obj+" kcal</b>","<b>"+c.obj+" kcal</b>"],
+    ["<b>Dépense quotidienne estimée</b>","≈ 2 750 – 2 850 kcal","≈ 1 650 – 1 750 kcal, puis ≈ 1 850 – 1 950 quand la marche revient"],
+    ["<b>Apport visé</b>","<b>"+l.obj+" kcal</b>","<b>"+c.obj+" kcal</b>, puis 1 400 – 1 500"],
+    ["<b>Déficit quotidien</b>","≈ 800 kcal","≈ 380 kcal, puis ≈ 470"],
     ["<b>Protéines par jour</b>",l.prot,c.prot],
-    ["<b>Vitesse de perte réaliste</b>",l.vitesse,c.vitesse],
-    ["<b>Durée estimée pour −10 kg</b>","<b>"+l.duree+"</b>","<b>"+c.duree+"</b>"]
+    ["<b>Vitesse de perte visée</b>",l.vitesse,c.vitesse],
+    ["<b>Durée estimée pour −10 kg</b>","<b>"+l.duree+"</b> (13 à 17 semaines)","<b>"+c.duree+"</b> (22 à 26 semaines)"],
+    ["<b>Plancher à ne pas franchir</b>","1 800 kcal","1 300 kcal"]
   ]);
 
-  h+='<div class="note"><b class="t">Pourquoi ces durées sont différentes</b>'
-   +'<p>Léo est plus grand, plus lourd et s\'entraîne 5 fois par semaine : sa dépense quotidienne est presque le double de celle de Clarisse. Clarisse est petite, actuellement peu mobile, et son métabolisme de base est de 1 280 kcal — descendre beaucoup plus bas que 1 400 kcal serait contre-productif. Sa perte sera plus lente maintenant et <strong>s\'accélérera quand la cheville sera rétablie</strong>, parce que sa dépense remontera de 200 à 300 kcal par jour. Ce n\'est pas une question de motivation, c\'est de l\'arithmétique.</p></div>';
+  h+='<div class="note warn"><b class="t">Ce que coûte le raccourci — à lire une fois, sérieusement</b>'
+   +'<p>Passer de 5 mois à 3–4 mois pour Léo veut dire un déficit de <strong>800 kcal par jour</strong> au lieu de 500. C\'est tenable à 87 kg, mais ça se paie : plus de faim en fin de journée, moins d\'énergie sur les séances, et un risque réel de perdre du muscle si les protéines et le renforcement ne suivent pas. Les deux garde-fous sont donc <strong>non négociables</strong> : 150 à 170 g de protéines et deux séances de renforcement par semaine.</p>'
+   +'<p style="margin:0">Pour Clarisse, 5–6 mois n\'est atteignable <strong>que si la marche quotidienne revient dans les six premières semaines</strong>. Son métabolisme de base est de 1 280 kcal : on ne peut pas creuser le déficit par l\'assiette, il faut le creuser par le mouvement. Si le kiné freine, la durée s\'allonge — et c\'est la bonne décision. Une rechute de cheville coûte deux mois de programme, pas deux semaines.</p></div>';
+
+  h+='<div class="note"><b class="t">Pourquoi les deux durées restent différentes</b>'
+   +'<p style="margin:0">Léo dépense presque le double de Clarisse chaque jour : il peut créer un gros déficit tout en mangeant 1 950 kcal. Clarisse, à 1 m 53 et actuellement peu mobile, dépense environ 1 700 kcal — le même déficit en pourcentage lui donnerait 1 000 kcal par jour, ce qui n\'est ni tenable ni sain. Ce n\'est pas une question de motivation, c\'est de l\'arithmétique.</p></div>';
 
   h+='<h2><span class="num">02</span>Les quatre règles du programme</h2>';
   h+='<div class="grid g2">'
@@ -828,6 +848,12 @@ function pagePersonne(key){
     +'<div class="stat"><div class="k">Rythme</div><div class="v" style="font-size:18px">'+p.vitesse.replace(" / semaine","")+'</div><div class="d">par semaine</div></div>'
     +'<div class="stat"><div class="k">Objectif</div><div class="v">'+p.cible+' kg</div><div class="d">'+p.duree+'</div></div>'
     +'</div>';
+
+  h+='<div class="note '+(est?"":"warn")+'"><b class="t">Le déficit est marqué — voilà ce que ça implique</b><p style="margin:0">'+p.obj2+' '
+    +(est
+      ? "À 800 kcal de déficit par jour, deux choses tiennent le muscle en place : les <strong>protéines à chaque repas</strong> et les <strong>deux séances de renforcement</strong>. Si tu dois sacrifier quelque chose une semaine, sacrifie le cardio, jamais le renforcement."
+      : "Sous 1 300 kcal, on ne perd pas plus vite : on perd du muscle, on dort mal et on finit par craquer. Ton accélération viendra du <strong>mouvement autorisé par le kiné</strong>, pas d'une assiette plus petite.")
+    +'</p></div>';
 
   if(!est){
     h+='<div class="note dang"><b class="t">⚠️ Règle absolue</b><p>Tout ce qui suit est un cadre, pas une prescription. <strong>Le programme du kiné passe avant cette page, toujours.</strong> Si un exercice n\'a pas été validé par lui, il attend. Aucune séance ici n\'est proposée pour « brûler plus » : la priorité est la récupération de la cheville.</p></div>';
@@ -885,6 +911,11 @@ function pagePersonne(key){
     }
     h+='<div class="slot"><div class="t">Soirée</div><div class="c"><b>'+(est?SOIREES[j].leo:SOIREES[j].cla)+'</b></div></div>';
 
+    /* total du jour */
+    h+='<div class="slot" style="background:var(--bg2);margin:6px -16px 0;padding:11px 16px;border-bottom:0">'
+      +'<div class="t">Total</div><div class="c"><b style="font-size:16px">'+(est?r.totL:r.totC)+'</b>'
+      +'<p style="font-size:13px">Objectif : '+p.obj+' kcal par jour · protéines '+p.prot+'</p></div></div>';
+
     /* cases à cocher */
     h+='<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line2)">'
       + chk(key+"."+mode+"."+j+".sport", s.sport?"Séance faite":"Journée de repos respectée")
@@ -901,12 +932,23 @@ function pagePersonne(key){
   h+='<h2><span class="num">02</span>Le détail des séances</h2>';
   const vues = {};
   JOURS.forEach(j=>{ const k2=sem[j].sport; if(k2 && !vues[k2]){ vues[k2]=1; h+=blocSeance(k2,seances[k2],cls); }});
+  h+='<div class="note"><b class="t">🏋️ Progresser avec des haltères et rien d\'autre</b>'
+    +'<p>Pas de salle, pas de machines : des haltères fixes et le poids du corps. Le muscle ne sait pas d\'où vient la contrainte, il sait seulement qu\'elle augmente. Quand la charge ne peut plus monter, on augmente autre chose, <strong>dans cet ordre</strong> :</p>'
+    +'<ol style="margin-bottom:0"><li><strong>+1 répétition</strong> par semaine, jusqu\'au haut de la fourchette.</li>'
+    +'<li><strong>Descente ralentie</strong> à 3 secondes — le même haltère devient nettement plus dur.</li>'
+    +'<li><strong>Pause d\'une seconde</strong> en position basse.</li>'
+    +'<li><strong>Version unilatérale</strong> : un bras, une jambe. Double instantanément la charge relative.</li>'
+    +'<li><strong>Amplitude augmentée</strong> : pompes mains surélevées, squats bulgares, fentes en déficit.</li>'
+    +'<li><strong>Récupération raccourcie</strong> de 15 secondes.</li></ol></div>';
+
   if(est){
     h+='<div class="note"><b class="t">Les garde-fous de Léo</b><ul>'
       +'<li>Jamais plus de <strong>2 séances de cardio intensif</strong> par semaine (le fractionné du mardi, éventuellement les relances du vélo).</li>'
-      +'<li><strong>Un jour de repos complet</strong> (mercredi) et un jour de repos actif (dimanche), non négociables.</li>'
+      +'<li><strong>Un jour de repos complet</strong> (mercredi), non négociable, surtout avec ce niveau de déficit.</li>'
+      +'<li>Les <strong>deux séances de renforcement</strong> passent avant le cardio. Si la semaine se réduit, c\'est le vélo qui saute, pas les haltères.</li>'
+      +'<li>Objectif <strong>10 000 pas par jour</strong> : avec un travail assis, c\'est ce qui fait la différence entre 3 mois et 4 mois.</li>'
       +'<li>Une semaine allégée à −30 % de volume toutes les 6 semaines.</li>'
-      +'<li>Si le sommeil se dégrade ou que les charges baissent deux semaines de suite : c\'est de la fatigue, pas un manque de volonté. On retire une séance.</li>'
+      +'<li>Si le sommeil se dégrade ou que les répétitions baissent deux semaines de suite : c\'est de la fatigue, pas un manque de volonté. On remonte de 150 kcal et on retire une séance de cardio.</li>'
       +'</ul></div>';
   }
 
@@ -957,7 +999,7 @@ function pageEnsemble(){
 
   h+='<h2><span class="num">04</span>Le défi de couple</h2>';
   h+='<div class="card"><p>Un objectif chacun, adapté à sa situation, comptabilisé sur la semaine :</p>'
-   +'<div class="grid g2"><div><div class="pill leo">Léo</div><ul><li>8 000 pas par jour minimum</li><li>4 séances sur 5 réalisées</li><li>Pas plus de 2 repas plaisir</li></ul></div>'
+   +'<div class="grid g2"><div><div class="pill leo">Léo</div><ul><li>10 000 pas par jour minimum</li><li>Les 2 séances de renforcement faites, quoi qu\'il arrive</li><li>Pas plus de 2 repas plaisir</li></ul></div>'
    +'<div><div class="pill cla">Clarisse</div><ul><li>3 séances sur 4 réalisées</li><li>Marche quotidienne autorisée respectée (ni moins, ni plus)</li><li>Petit-déjeuner pris 7 jours sur 7</li></ul></div></div>'
    +'<p style="margin:0"><strong>Celui qui rate paie le repas plaisir du vendredi.</strong> Et le repas plaisir a lieu quoi qu\'il arrive.</p></div>';
   return h;
@@ -974,7 +1016,8 @@ function pageCourses(){
     +'<button class="btn sm" data-resetcrs="1">Tout décocher</button></div>'
     +'<div class="bar"><i id="crsBar" style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div></div>';
 
-  h+='<div class="note"><b class="t">Budget et conservation</b><p>Compter environ <strong>85 à 100 € pour la semaine à deux</strong> selon l\'enseigne. Une partie de la liste (granola, flocons, huile, épices, beurre de cacahuète, chocolat) tient 3 à 4 semaines : les semaines suivantes coûteront moins cher. Les surgelés (haricots verts, brocoli, fruits rouges, saumon) sont aussi bons nutritionnellement que le frais et évitent le gaspillage.</p></div>';
+  h+='<div class="note"><b class="t">Budget et conservation</b><p>Compter environ <strong>85 à 100 € pour la semaine à deux</strong> selon l\'enseigne. Une partie de la liste (granola, flocons, huile, épices, chocolat, lentilles) tient 3 à 4 semaines : les semaines suivantes tournent plutôt autour de 65 à 75 €. Les surgelés (haricots verts, brocoli, fruits rouges, saumon) sont aussi bons nutritionnellement que le frais et évitent le gaspillage.</p>'
+   +'<p style="margin:0">Le poste le plus lourd est le <strong>skyr : 2 kg par semaine</strong>. C\'est voulu — 60 kcal et 11 g de protéines pour 100 g, c\'est ce qui permet de tenir un déficit marqué sans avoir faim. Si le prix pique, le fromage blanc 0 % fait le même travail pour moins cher.</p></div>';
 
   h+='<div class="grid g2">';
   COURSES.forEach(c=>{
@@ -1083,19 +1126,21 @@ function pageGuide(){
   h+='<div class="grid g2">'+PLAISIR.map(p=>'<div class="card"><h3 style="margin-top:0">'+p.t+'</h3><p style="margin:0">'+p.d+'</p></div>').join("")+'</div>';
   h+='<h3>Ce que donnent différentes semaines</h3>';
   h+=tableau(["Type de semaine","Repas plaisir","Déficit tenu","Résultat"],SEMAINES_PLAISIR.map(l=>['<b>'+l[0]+'</b>',l[1],l[2],l[3]]));
-  h+='<div class="note ok"><b class="t">L\'arithmétique qui rassure</b><p>Le déficit hebdomadaire de Léo est d\'environ 3 500 kcal, celui de Clarisse d\'environ 2 000 kcal. Une pizza à 900 kcal au lieu d\'un dîner à 650 kcal, c\'est <strong>250 kcal de plus</strong> — soit 7 % du déficit de la semaine. Un vendredi soir de pizza ne peut pas annuler une semaine. Ce qui annule une semaine, c\'est le lundi de culpabilité qui suit.</p></div>';
+  h+='<div class="note ok"><b class="t">L\'arithmétique qui rassure</b><p>Le déficit hebdomadaire de Léo est d\'environ <strong>5 600 kcal</strong>, celui de Clarisse d\'environ <strong>2 700 kcal</strong>. Le vendredi soir, la pizza remplace un dîner à 590 kcal par un dîner à 900 : c\'est <strong>310 kcal de plus</strong>, soit 5 % du déficit hebdomadaire. Un vendredi soir de pizza ne peut pas annuler une semaine. Ce qui annule une semaine, c\'est le lundi de culpabilité qui suit.</p>'
+   +'<p style="margin:0">Attention quand même : avec un déficit aussi marqué, la marge est plus fine qu\'avant. <strong>Trois</strong> gros repas non prévus dans la même semaine, eux, se voient sur la balance. Deux repas plaisir planifiés, ça marche ; cinq improvisés, non.</p></div>';
 
   h+='<h2><span class="num">03</span>Adapter les portions entre nous</h2>';
   h+='<p>Le principe qui rend le programme vivable : <strong>un seul plat, deux assiettes différentes</strong>. On ne cuisine jamais deux repas.</p>';
   h+=tableau(["Élément du plat","Léo","Clarisse","Règle"],[
-    ["Féculent cru","80 – 100 g","50 – 70 g","C'est ici que se fait 80 % de l'écart"],
-    ["Viande / poisson","150 – 180 g","110 – 130 g","Un peu plus pour Léo, pas le double"],
-    ["Légumes","200 g et plus","200 g et plus","Identique, à volonté"],
-    ["Matière grasse","1 c. à s.","1 c. à c.","Le second levier, invisible et puissant"],
-    ["Fromage","20 – 30 g","10 – 20 g",""],
-    ["Pain","80 g","40 g",""],
-    ["Collation","1 fruit + 30 g d'oléagineux","1 fruit + 15 g d'oléagineux",""]
+    ["Féculent cru","70 – 80 g","45 – 55 g","C'est ici que se fait l'essentiel de l'écart"],
+    ["Viande / poisson","150 – 180 g","110 – 140 g","Un peu plus pour Léo, pas le double"],
+    ["Légumes","200 g et plus","200 g et plus","Identique, à volonté. C'est le volume qui cale"],
+    ["Matière grasse","1 c. à s.","1 c. à c.","Le levier invisible : 90 kcal contre 45"],
+    ["Fromage","10 – 20 g","5 – 15 g","À la râpe fine, on en met deux fois moins pour le même goût"],
+    ["Pain","80 g","40 – 60 g",""],
+    ["Collation","150 g de skyr + 1 fruit + 20–30 g d'amandes","150 g de skyr + 1 fruit","Le skyr est le meilleur rapport satiété / calories du rayon"]
   ]);
+  h+='<div class="note"><b class="t">Ce qui a changé avec les nouvelles durées</b><p style="margin:0">Par rapport à un rythme de 5 mois, les portions de féculents ont baissé d\'environ 20 g crus par repas chez Léo, et l\'huile est passée de deux cuillères à une sur plusieurs repas. Les protéines et les légumes, eux, <strong>n\'ont pas bougé</strong> — ce sont précisément eux qui rendent le déficit supportable.</p></div>';
 
   h+='<h2><span class="num">04</span>Les erreurs qui font échouer</h2>';
   h+='<div class="card"><ol>'+ERREURS.map(e=>'<li>'+e+'</li>').join("")+'</ol></div>';
