@@ -250,8 +250,8 @@ const PROFILS = {
     sub:"24 ans · 1 m 72 · bureau assis · haltères à la maison, vélo &amp; course",
     poids:87, cible:77, taille:1.72, age:24,
     imc:"29,4", mb:"1 830", dej:2780, obj:"1 900 – 2 050",
-    prot:"150 – 170 g", vitesse:"0,65 – 0,80 kg / semaine", duree:"3 à 4 mois",
-    obj2:"Moyenne de la semaine visée : ≈ 1 950 kcal. Plancher absolu : 1 800 kcal."
+    prot:"150 – 170 g", vitesse:"0,60 – 0,75 kg / semaine", duree:"3 à 4 mois",
+    obj2:"Moyenne de la semaine visée : ≈ 1 950 kcal. Plancher absolu : 1 800 kcal. <b>Les 3 à 4 mois supposent d\'atteindre 8 000 à 10 000 pas par jour</b> — en dessous de 3 000, le même programme donne 4,5 mois."
   },
   clarisse: {
     nom:"Clarisse", emoji:"💪", cls:"cla",
@@ -489,14 +489,37 @@ const SOIREES = {
   Dimanche:{leo:"Préparation de la semaine + pesée du lendemain", cla:"Préparation de la semaine, soirée calme"}
 };
 const ENSEMBLE_SEM = {
-  Lundi:"—",
-  Mardi:"—",
-  Mercredi:"Cuisine à deux : on prépare les boîtes de jeudi",
-  Jeudi:"—",
+  Lundi:"Marche après le dîner — 20 min pour Léo, la durée du kiné pour Clarisse",
+  Mardi:"Marche après le dîner — 20 min pour Léo, la durée du kiné pour Clarisse",
+  Mercredi:"Cuisine à deux (boîtes de jeudi) + marche après le dîner",
+  Jeudi:"Marche après le dîner — 20 min pour Léo, la durée du kiné pour Clarisse",
   Vendredi:"Soir plaisir : pizza + film",
   Samedi:"Séance mixte le matin, puis sortie ou apéro le soir",
-  Dimanche:"Marche à deux (durée fixée par le kiné) + batch cooking"
+  Dimanche:"Marche longue à deux (durée fixée par le kiné) + batch cooking"
 };
+
+/* --- Les pas de Léo : la marche quotidienne ------------------------------ */
+const PAS_LEO = {
+  Lundi:"20 min le midi + 20 min après le dîner à deux",
+  Mardi:"20 min le midi + 20 min après le dîner à deux",
+  Mercredi:"20 min le midi + 20 min après le dîner à deux",
+  Jeudi:"20 min le midi + 20 min après le dîner à deux",
+  Vendredi:"20 min le midi. Le soir, c'est pizza et film",
+  Samedi:"La sortie vélo fait le travail. Une marche courte l'après-midi",
+  Dimanche:"Marche longue à deux, 45 à 60 min. C'est le jour le plus facile de la semaine"
+};
+const PAS_PALIERS = [
+  ["Semaines 1–2","5 000 pas","≈ 2 615 kcal","0,61 kg / semaine","Le midi seulement. On installe l'habitude avant d'ajouter."],
+  ["Semaines 3–4","7 000 pas","≈ 2 680 kcal","0,67 kg / semaine","On ajoute la marche du soir avec Clarisse."],
+  ["Semaines 5 et +","9 000 – 10 000 pas","≈ 2 750 – 2 780 kcal","0,73 – 0,76 kg / semaine","Vitesse de croisière. C'est ce qui tient les 3 à 4 mois."]
+];
+const PAS_OU = [
+  ["20 min de marche le midi","2 000 – 2 500 pas","Le créneau le plus fiable : il ne dépend ni de la météo du soir, ni de la fatigue."],
+  ["20 min après le dîner, avec Clarisse","2 000 – 2 500 pas","Une seule sortie sert à vous deux : c'est aussi sa marche prescrite."],
+  ["Se garer plus loin, descendre un arrêt plus tôt","1 000 – 1 500 pas","Zéro minute ajoutée à la journée."],
+  ["Se lever 3 min par heure au bureau","1 500 pas","Bon pour le dos aussi. Une alarme discrète suffit."],
+  ["Téléphone en marchant","500 – 1 500 pas","Chaque appel devient une marche."]
+];
 
 /* --- Liste de courses : 7 jours, 2 personnes ----------------------------- */
 const COURSES = [
@@ -691,6 +714,7 @@ const CHECKLIST = [
   "1,5 à 2 L d'eau",
   "7 à 8 h de sommeil",
   "Séances de la semaine faites (ou au moins le plancher minimum)",
+  "Marche du midi et marche du soir faites (Léo) · marche autorisée respectée (Clarisse)",
   "Pesée du samedi notée",
   "Repas plaisir planifié et assumé",
   "Aucun repas sauté pour compenser",
@@ -698,7 +722,7 @@ const CHECKLIST = [
 ];
 
 const ACTIVITES_MAINTENANT = [
-  {t:"Marche à deux", d:"Terrain plat, durée fixée par le kiné. Léo ralentit son allure : ce n'est pas sa séance, c'est votre moment."},
+  {t:"La marche d'après le dîner", d:"Le rituel central du programme, cinq soirs par semaine. Terrain plat, durée fixée par le kiné pour Clarisse, 20 minutes pour Léo. Une seule sortie qui sert aux deux programmes : elle fait sa rééducation, il fait ses pas. Léo ralentit son allure — ce n'est pas sa séance, c'est votre moment."},
   {t:"Circuit haltères ensemble", d:"Mêmes exercices, mêmes séries, charges différentes — Léo prend deux haltères, Clarisse un. Le seul format où vous êtes vraiment à égalité en ce moment."},
   {t:"Batch cooking du dimanche", d:"45 minutes à deux, musique, et les boîtes de la semaine sont faites. C'est l'habitude qui sauve le plus de semaines."},
   {t:"Séance de gainage au sol", d:"Planche, dead bug, pont fessier : aucun matériel, aucun impact sur la cheville, et Léo en a besoin autant qu'elle. 10 minutes en fin de journée."},
@@ -798,17 +822,19 @@ function pageAccueil(){
     ["<b>IMC (indicateur seulement)</b>",l.imc+" — surpoids",c.imc+" — léger surpoids"],
     ["<b>Objectif</b>",l.cible+" kg (IMC 26,0)",c.cible+" kg (IMC 21,8)"],
     ["<b>Métabolisme de base</b>","≈ "+l.mb+" kcal","≈ "+c.mb+" kcal"],
-    ["<b>Dépense quotidienne estimée</b>","≈ 2 750 – 2 850 kcal","≈ 1 650 – 1 750 kcal, puis ≈ 1 850 – 1 950 quand la marche revient"],
+    ["<b>Dépense quotidienne estimée</b>","≈ 2 550 kcal aujourd'hui (moins de 3 000 pas), ≈ 2 780 à 10 000 pas","≈ 1 650 – 1 750 kcal, puis ≈ 1 850 – 1 950 quand la marche revient"],
     ["<b>Apport visé</b>","<b>"+l.obj+" kcal</b>","<b>"+c.obj+" kcal</b>, puis 1 400 – 1 500"],
-    ["<b>Déficit quotidien</b>","≈ 800 kcal","≈ 380 kcal, puis ≈ 470"],
+    ["<b>Déficit quotidien</b>","≈ 600 kcal aujourd'hui, ≈ 830 une fois les 10 000 pas atteints","≈ 380 kcal, puis ≈ 470"],
     ["<b>Protéines par jour</b>",l.prot,c.prot],
     ["<b>Vitesse de perte visée</b>",l.vitesse,c.vitesse],
-    ["<b>Durée estimée pour −10 kg</b>","<b>"+l.duree+"</b> (13 à 17 semaines)","<b>"+c.duree+"</b> (22 à 26 semaines)"],
+    ["<b>Durée estimée pour −10 kg</b>","<b>"+l.duree+"</b> (13 à 17 semaines), à condition d'atteindre 8 000 – 10 000 pas","<b>"+c.duree+"</b> (22 à 26 semaines)"],
+    ["<b>Le levier qui décide</b>","La marche quotidienne","Le feu vert du kiné sur la marche"],
     ["<b>Plancher à ne pas franchir</b>","1 800 kcal","1 300 kcal"]
   ]);
 
   h+='<div class="note warn"><b class="t">Ce que coûte le raccourci — à lire une fois, sérieusement</b>'
    +'<p>Passer de 5 mois à 3–4 mois pour Léo veut dire un déficit de <strong>800 kcal par jour</strong> au lieu de 500. C\'est tenable à 87 kg, mais ça se paie : plus de faim en fin de journée, moins d\'énergie sur les séances, et un risque réel de perdre du muscle si les protéines et le renforcement ne suivent pas. Les deux garde-fous sont donc <strong>non négociables</strong> : 150 à 170 g de protéines et deux séances de renforcement par semaine.</p>'
+   +'<p>Et surtout : ce déficit de 800 kcal <strong>n\'existe que si la marche suit</strong>. Aujourd\'hui, à moins de 3 000 pas par jour, il n\'est que de 600 kcal — ce qui donne 4,5 mois, pas 3,5. Les 10 000 pas ne sont pas un bonus, ils font partie du calcul.</p>'
    +'<p style="margin:0">Pour Clarisse, 5–6 mois n\'est atteignable <strong>que si la marche quotidienne revient dans les six premières semaines</strong>. Son métabolisme de base est de 1 280 kcal : on ne peut pas creuser le déficit par l\'assiette, il faut le creuser par le mouvement. Si le kiné freine, la durée s\'allonge — et c\'est la bonne décision. Une rechute de cheville coûte deux mois de programme, pas deux semaines.</p></div>';
 
   h+='<div class="note"><b class="t">Pourquoi les deux durées restent différentes</b>'
@@ -896,6 +922,12 @@ function pagePersonne(key){
       +(seance?'<div class="q">Détail de la séance plus bas sur cette page.</div>':'')
       +'</div></div>';
 
+    /* marche quotidienne (Léo) */
+    if(est){
+      h+='<div class="slot"><div class="t">Marche</div><div class="c">'
+        +'<b>'+PAS_LEO[j]+'</b><p>Objectif : 8 000 à 10 000 pas sur la journée</p></div></div>';
+    }
+
     /* repas */
     [["Petit-déj.","pdj"],["Déjeuner","dej"],["Collation","col"],["Dîner","din"]].forEach(([lab,cle])=>{
       const m = r[cle];
@@ -919,6 +951,7 @@ function pagePersonne(key){
     /* cases à cocher */
     h+='<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line2)">'
       + chk(key+"."+mode+"."+j+".sport", s.sport?"Séance faite":"Journée de repos respectée")
+      + (est ? chk(key+"."+mode+"."+j+".pas","Marche du jour faite") : "")
       + chk(key+"."+mode+"."+j+".repas","Repas de la journée tenus")
       + '</div>';
 
@@ -928,8 +961,33 @@ function pagePersonne(key){
   h+='<div class="row" style="margin-top:12px"><button class="btn sm" data-reset="'+key+'">Décocher la semaine</button>'
     +'<span style="font-size:12.5px;color:var(--ink3)">Les cases restent cochées sur cet appareil.</span></div>';
 
+  if(est){
+    h+='<h2><span class="num">02</span>Les pas — le levier le moins cher</h2>';
+    h+='<p class="lead">C\'est la partie du programme qui décide entre 3 mois et 4 mois et demi, et elle ne coûte ni fatigue, ni récupération, ni matériel. Une sixième séance de sport donnerait le même résultat en t\'épuisant et en te donnant faim ; la marche, non.</p>';
+    h+='<div class="note warn"><b class="t">Ce que valent tes pas, à 87 kg</b><p style="margin:0">Environ <strong>33 kcal par tranche de 1 000 pas</strong>. Entre une journée à 3 000 pas et une journée à 10 000, il y a 230 kcal — soit, sur la durée totale du programme, <strong>un mois entier d\'écart</strong>.</p></div>';
+    h+=tableau(["Pas par jour","Dépense quotidienne","Déficit à 1 950 kcal","Durée pour −10 kg"],[
+      ["<b>3 000</b> — bureau, voiture, canapé","≈ 2 550 kcal","600 kcal","<b>≈ 4,5 mois</b>"],
+      ["<b>5 000</b>","≈ 2 615 kcal","665 kcal","≈ 4,2 mois"],
+      ["<b>8 000</b>","≈ 2 715 kcal","765 kcal","≈ 3,7 mois"],
+      ["<b>10 000</b>","≈ 2 780 kcal","830 kcal","<b>≈ 3,4 mois</b>"]
+    ]);
+
+    h+='<h3>La montée en charge — on ne passe pas de 3 000 à 10 000 d\'un coup</h3>';
+    h+='<p>Un saut brutal tient trois jours. La progression ci-dessous s\'installe sans y penser, et chaque palier se garde deux semaines avant d\'ajouter le suivant.</p>';
+    h+=tableau(["Quand","Objectif","Dépense","Perte attendue","Ce qu'on ajoute"],
+      PAS_PALIERS.map(l=>['<b>'+l[0]+'</b>','<b>'+l[1]+'</b>',l[2],l[3],'<span style="font-size:13px">'+l[4]+'</span>']));
+
+    h+='<h3>Où les trouver quand on travaille assis</h3>';
+    h+=tableau(["Créneau","Ce que ça rapporte","Pourquoi ça tient"],
+      PAS_OU.map(l=>['<b>'+l[0]+'</b>',l[1],'<span style="font-size:13px">'+l[2]+'</span>']));
+
+    h+='<div class="note ok"><b class="t">La marche du soir compte double</b><p style="margin:0">Celle d\'après le dîner est <strong>la même sortie que la marche prescrite à Clarisse</strong>. Tu fais tes 2 000 pas, elle fait la durée que son kiné a fixée, et vous rentrez ensemble — elle s\'arrête quand c\'est son moment, tu peux prolonger un peu si tu veux. Une seule habitude à installer pour deux programmes.</p></div>';
+
+    h+='<div class="note"><b class="t">Comment les compter</b><p style="margin:0">Le téléphone dans la poche suffit — il sous-estime plutôt qu\'il ne surestime, ce qui est le bon sens de l\'erreur. Ne compte pas les pas de tes séances de sport : elles sont déjà comptées ailleurs dans ta dépense.</p></div>';
+  }
+
   /* séances détaillées */
-  h+='<h2><span class="num">02</span>Le détail des séances</h2>';
+  h+='<h2><span class="num">'+(est?"03":"02")+'</span>Le détail des séances</h2>';
   const vues = {};
   JOURS.forEach(j=>{ const k2=sem[j].sport; if(k2 && !vues[k2]){ vues[k2]=1; h+=blocSeance(k2,seances[k2],cls); }});
   h+='<div class="note"><b class="t">🏋️ Progresser avec des haltères et rien d\'autre</b>'
@@ -946,7 +1004,7 @@ function pagePersonne(key){
       +'<li>Jamais plus de <strong>2 séances de cardio intensif</strong> par semaine (le fractionné du mardi, éventuellement les relances du vélo).</li>'
       +'<li><strong>Un jour de repos complet</strong> (mercredi), non négociable, surtout avec ce niveau de déficit.</li>'
       +'<li>Les <strong>deux séances de renforcement</strong> passent avant le cardio. Si la semaine se réduit, c\'est le vélo qui saute, pas les haltères.</li>'
-      +'<li>Objectif <strong>10 000 pas par jour</strong> : avec un travail assis, c\'est ce qui fait la différence entre 3 mois et 4 mois.</li>'
+      +'<li>La <strong>marche quotidienne</strong> (voir la section 02) compte autant que les séances. C\'est elle qui fait la différence entre 3,4 mois et 4,5 mois.</li>'
       +'<li>Une semaine allégée à −30 % de volume toutes les 6 semaines.</li>'
       +'<li>Si le sommeil se dégrade ou que les répétitions baissent deux semaines de suite : c\'est de la fatigue, pas un manque de volonté. On remonte de 150 kcal et on retire une séance de cardio.</li>'
       +'</ul></div>';
@@ -990,6 +1048,7 @@ function pageEnsemble(){
   h+='<h2><span class="num">03</span>Le rituel de la semaine</h2>';
   h+=tableau(["Quand","Quoi","Pourquoi ça tient"],[
     ["<b>Mercredi soir</b>","Cuisine à deux, on prépare les boîtes du jeudi","30 minutes qui évitent le sandwich acheté à midi"],
+    ["<b>Tous les soirs sauf vendredi</b>","Marche après le dîner","20 min pour Léo, la durée du kiné pour Clarisse. Une sortie, deux programmes"],
     ["<b>Vendredi soir</b>","Repas plaisir, pizza et film","Le repère de la semaine : il est attendu, donc il n'est pas volé"],
     ["<b>Samedi 11 h</b>","Séance mixte 30 minutes","Le seul créneau sportif vraiment partagé pour l'instant"],
     ["<b>Samedi matin</b>","Pesée, tous les deux, même balance","Deux chiffres notés, aucune comparaison entre eux"],
@@ -999,7 +1058,7 @@ function pageEnsemble(){
 
   h+='<h2><span class="num">04</span>Le défi de couple</h2>';
   h+='<div class="card"><p>Un objectif chacun, adapté à sa situation, comptabilisé sur la semaine :</p>'
-   +'<div class="grid g2"><div><div class="pill leo">Léo</div><ul><li>10 000 pas par jour minimum</li><li>Les 2 séances de renforcement faites, quoi qu\'il arrive</li><li>Pas plus de 2 repas plaisir</li></ul></div>'
+   +'<div class="grid g2"><div><div class="pill leo">Léo</div><ul><li>L\'objectif de pas du palier en cours : 5 000, puis 7 000, puis 9 000 – 10 000</li><li>Les 2 séances de renforcement faites, quoi qu\'il arrive</li><li>Pas plus de 2 repas plaisir</li></ul></div>'
    +'<div><div class="pill cla">Clarisse</div><ul><li>3 séances sur 4 réalisées</li><li>Marche quotidienne autorisée respectée (ni moins, ni plus)</li><li>Petit-déjeuner pris 7 jours sur 7</li></ul></div></div>'
    +'<p style="margin:0"><strong>Celui qui rate paie le repas plaisir du vendredi.</strong> Et le repas plaisir a lieu quoi qu\'il arrive.</p></div>';
   return h;
@@ -1151,7 +1210,7 @@ function pageGuide(){
    +'<p style="margin:0">Trois phrases à retenir, en cas de gros repas : <strong>aucune punition, aucun jeûne, aucune séance de rattrapage.</strong> Le repas suivant est normal. C\'est tout ce qu\'il y a à faire.</p></div>';
 
   h+='<h2><span class="num">06</span>La checklist des habitudes</h2>';
-  h+='<p>Dix habitudes. Si huit sont cochées en fin de semaine, la semaine est réussie — quel que soit le chiffre de la balance.</p>';
+  h+='<p>Onze habitudes. Si neuf sont cochées en fin de semaine, la semaine est réussie — quel que soit le chiffre de la balance.</p>';
   h+='<div class="card">'+CHECKLIST.map((c,i)=>chk("hab."+i,c)).join("")
     +'<div class="row" style="margin-top:10px"><button class="btn sm" data-resethab="1">Nouvelle semaine</button></div></div>';
   return h;
